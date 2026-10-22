@@ -1,0 +1,936 @@
+{
+  "magazines": [
+    {
+      "id": "mag-9",
+      "slug": "issue-9-october-2026",
+      "issueNumber": 9,
+      "monthYear": "October 2026",
+      "title": "Dussehra Special & Prerana Toddlers Edition",
+      "theme": "Small Steps... Big Dreams • Festive Learning & Values",
+      "coverImage": "/images/mag-cover-issue9.jpg",
+      "description": "A radiant festive edition welcoming Dussehra with traditions that teach values! Features our dedicated 'Prerana Toddlers' segment with joyful rhymes, 'Fun Learning' games, 'My World: India and Beyond', 'Growing Together' community lessons, and gentle guidance in 'Parents Corner'.",
+      "pagesCount": 6,
+      "pdfUrl": "/files/prerana-magazine-issue-9.pdf",
+      "isFeatured": true,
+      "featuredStory": "Little Minds Big Dreams - Fun Learning, Traditions & Unity",
+      "segment": "toddlers",
+      "ageGroup": "4 to 7 Years (Toddlers)",
+      "editorialTeam": [
+        "G. Nareshkumar (Director & Editor-in-Chief)",
+        "Mrs. Parijatha Venkata Narendra (Director & Founder)",
+        "Prerana Shiksha Foundation Creative Wing"
+      ],
+      "highlights": [
+        "Happy Dussehra: Festive traditions that nurture moral character & values",
+        "Prerana Toddlers Showcase: Little Minds... Big Dreams",
+        "Fun Learning: Sing, play, count colors and explore curious puzzles",
+        "My World: India and Beyond — Taj Mahal, peacocks and global unity",
+        "Growing Together: Caring for family, elders, nature and community",
+        "Parents Corner: Nurturing children's dreams side by side with love"
+      ],
+      "tableOfContents": [
+        {
+          "title": "Festive Cover: Happy Dussehra & Festive Learning",
+          "page": 1,
+          "category": "Cover"
+        },
+        {
+          "title": "Prerana Toddlers: Little Minds Big Dreams",
+          "page": 2,
+          "category": "Segment"
+        },
+        {
+          "title": "Fun Learning: Rhymes & Playful Exploration",
+          "page": 3,
+          "category": "Activity"
+        },
+        {
+          "title": "My World: India and Beyond",
+          "page": 4,
+          "category": "Culture"
+        },
+        {
+          "title": "Growing Together: Like a Happy Tree",
+          "page": 5,
+          "category": "Values"
+        },
+        {
+          "title": "Parents Corner: Nurturing Young Stars",
+          "page": 6,
+          "category": "Guidance"
+        }
+      ],
+      "previewPages": [
+        "/images/magazines/issue-9/page-1.png",
+        "/images/magazines/issue-9/page-2.png",
+        "/images/magazines/issue-9/page-3.png",
+        "/images/magazines/issue-9/page-4.png",
+        "/images/magazines/issue-9/page-5.png",
+        "/images/magazines/issue-9/page-6.png"
+      ],
+      "downloadCount": 950
+    },
+    {
+      "id": "mag-8",
+      "slug": "issue-8-september-2026",
+      "issueNumber": 8,
+      "monthYear": "September 2026",
+      "title": "Eco-Friendly Clay Vinayaka & Teachers Day Special",
+      "theme": "My First Guru & Green Celebrations",
+      "coverImage": "/images/mag-cover-issue8.jpg",
+      "description": "A joyful festive edition celebrating Teachers Day and Eco-Friendly Vinayaka Chaturthi. Features Director's message by Mrs. Parijatha, Editor's letter by G. Nareshkumar, creative clay sculpting guide, and moral tales on environmental stewardship.",
+      "pagesCount": 24,
+      "pdfUrl": "/files/prerana-magazine-issue-8.pdf",
+      "isFeatured": false,
+      "featuredStory": "The Clay Ganesha and the Wise Peepal Tree",
+      "segment": "juniors",
+      "ageGroup": "8 to 15 Years (Juniors)",
+      "editorialTeam": [
+        "G. Nareshkumar (Editor in Chief)",
+        "Sahasra",
+        "Dhathri Srivalli",
+        "Mohit Karthikeya",
+        "LittleDoodle Studio"
+      ],
+      "highlights": [
+        "Director's Message on Eco-Friendly Vinayaka & Sustainability",
+        "Editor's Letter: 'My First Guru' tribute to mothers and teachers",
+        "Interactive Puzzle: The Jungle Wisdom Trail",
+        "DIY Science: How natural clay protects village lakes & soil",
+        "Young Poets Corner: Rhymes written by rural children"
+      ],
+      "tableOfContents": [
+        {
+          "title": "Director's Note: Green Celebrations",
+          "page": 2,
+          "category": "Foundation"
+        },
+        {
+          "title": "Editor's Desk: Dear Young Readers",
+          "page": 3,
+          "category": "Editorial"
+        },
+        {
+          "title": "The Story of the Clay Ganesha",
+          "page": 5,
+          "category": "Story"
+        },
+        {
+          "title": "My First Guru: Teachers Day Tribute",
+          "page": 10,
+          "category": "Values"
+        },
+        {
+          "title": "Fun with Riddles & Math Games",
+          "page": 16,
+          "category": "Activity"
+        },
+        {
+          "title": "Kids Art Showcase - Khammam Edition",
+          "page": 20,
+          "category": "Gallery"
+        }
+      ],
+      "downloadCount": 1420
+    },
+    {
+      "id": "mag-7",
+      "slug": "issue-7-august-2026",
+      "issueNumber": 7,
+      "monthYear": "August 2026",
+      "title": "Independence & Patriotism: Brave Young Hearts",
+      "theme": "Freedom, Heroes & Unity",
+      "coverImage": "/images/mag-cover-issue7.jpg",
+      "description": "Dedicated to India's freedom fighters, the spirit of unity, and inspiring stories of unsung community heroes. Packed with patriotic poems, tricolor craft tutorials, and history quizzes.",
+      "pagesCount": 24,
+      "pdfUrl": "/files/prerana-magazine-issue-7.pdf",
+      "isFeatured": false,
+      "featuredStory": "The Little Girl Who Guarded the Village Library",
+      "segment": "genz",
+      "ageGroup": "16+ Years (GenZ)",
+      "editorialTeam": [
+        "G. Nareshkumar",
+        "Prerana Creative Wing"
+      ],
+      "highlights": [
+        "Tales of Courage from Telangana History",
+        "Tricolor Origami & Craft Guide",
+        "Freedom Fighter Memory Quiz",
+        "Foundational Literacy & Numeracy Puzzles"
+      ],
+      "tableOfContents": [
+        {
+          "title": "Saluting Our Heroes",
+          "page": 2,
+          "category": "Editorial"
+        },
+        {
+          "title": "The Flag Bearers of Tomorrow",
+          "page": 4,
+          "category": "Story"
+        },
+        {
+          "title": "India's Wonders: Monuments of Pride",
+          "page": 9,
+          "category": "Knowledge"
+        },
+        {
+          "title": "Color Your Independence",
+          "page": 15,
+          "category": "Craft"
+        },
+        {
+          "title": "Brain Teasers & Crosswords",
+          "page": 19,
+          "category": "Activity"
+        }
+      ],
+      "downloadCount": 1890
+    },
+    {
+      "id": "mag-6",
+      "slug": "issue-6-july-2026",
+      "issueNumber": 6,
+      "monthYear": "July 2026",
+      "title": "Monsoon Magic & Nature's Wonders",
+      "theme": "Water Conservation & Biodiversity",
+      "coverImage": "/images/mag-cover-issue6.jpg",
+      "description": "A splash of green! Discover how rainwater nourishes our crops, explore the life cycle of frogs and peacocks, and learn simple water-harvesting hacks with Chatur the Tiger mascot.",
+      "pagesCount": 20,
+      "pdfUrl": "/files/prerana-magazine-issue-6.pdf",
+      "isFeatured": false,
+      "featuredStory": "Pari and the Dancing Peacock",
+      "segment": "juniors",
+      "ageGroup": "8 to 15 Years (Juniors)",
+      "editorialTeam": [
+        "G. Nareshkumar",
+        "Sahasra",
+        "Dhathri Srivalli"
+      ],
+      "highlights": [
+        "The Water Cycle Adventure Comic",
+        "Rainy Day Science Experiments",
+        "Save Every Drop: Practical Water Tips for Kids",
+        "Mascot Tiger's Nature Walk Trivia"
+      ],
+      "downloadCount": 2150
+    },
+    {
+      "id": "mag-5",
+      "slug": "issue-5-june-2026",
+      "issueNumber": 5,
+      "monthYear": "June 2026",
+      "title": "Back to School & New Discoveries",
+      "theme": "Friendship, Goal Setting & Curiosity",
+      "coverImage": "/images/mag-cover-issue5.jpg",
+      "description": "Welcoming children back to classrooms with motivational stories, mindfulness routines, and introducing the Rural Reading Rooms initiative for schools.",
+      "pagesCount": 20,
+      "pdfUrl": "/files/prerana-magazine-issue-5.pdf",
+      "isFeatured": false,
+      "featuredStory": "The Magic Backpack of Knowledge",
+      "segment": "special",
+      "isSpecialEdition": true,
+      "ageGroup": "All Ages (Special Edition)",
+      "editorialTeam": [
+        "G. Nareshkumar",
+        "Editorial Team"
+      ],
+      "highlights": [
+        "Goal Setting Fun Worksheet",
+        "Making Friends and Being Kind",
+        "Introduction to Rural Reading Rooms (RRR)",
+        "Math Magic with Everyday Objects"
+      ],
+      "downloadCount": 2480
+    }
+  ],
+  "books": [
+    {
+      "id": "book-1",
+      "slug": "chatur-tiger-and-the-river-puzzle",
+      "title": "Chatur Tiger & The River of Riddles",
+      "author": "G. Nareshkumar",
+      "category": "Moral Stories",
+      "coverImage": "/images/book-river-riddles.jpg",
+      "description": "Follow our friendly mascot Chatur the Tiger as he helps jungle friends solve curious water riddles and discover the value of cooperation, kindness, and critical thinking.",
+      "ageGroup": "6-12 Years",
+      "pages": 36,
+      "language": "English & Telugu Vocab",
+      "fileSize": "4.8 MB",
+      "downloadUrl": "/files/books/chatur-tiger-river-riddles.pdf",
+      "downloadCount": 3420,
+      "rating": 4.9,
+      "isFeatured": true,
+      "learningOutcomes": [
+        "Teamwork and peaceful conflict resolution",
+        "Logical deduction and basic science concepts",
+        "Bilingual vocabulary expansion"
+      ]
+    },
+    {
+      "id": "book-2",
+      "slug": "little-scientists-everyday-wonders",
+      "title": "Little Scientists: Everyday Wonders",
+      "author": "Prerana STEM Team",
+      "category": "Science & Curiosity",
+      "coverImage": "/images/book-stem-wonders.jpg",
+      "description": "25 hands-on, zero-cost science experiments that children can do at home using seeds, water cups, shadows, magnets, and prisms. Designed for young curious explorers.",
+      "ageGroup": "8-14 Years",
+      "pages": 52,
+      "language": "English",
+      "fileSize": "6.2 MB",
+      "downloadUrl": "/files/books/little-scientists-everyday-wonders.pdf",
+      "downloadCount": 2890,
+      "rating": 4.8,
+      "isFeatured": true,
+      "learningOutcomes": [
+        "Hands-on scientific inquiry",
+        "Observation and note-taking habits",
+        "Practical understanding of gravity, buoyancy, and reflection"
+      ]
+    },
+    {
+      "id": "book-3",
+      "slug": "fun-with-fln-math-activity-book",
+      "title": "Foundational Math & Logic Fun Book",
+      "author": "Mrs. Parijatha V. N. & Educational Experts",
+      "category": "Activity & Workbook",
+      "coverImage": "/images/book-math-fln.jpg",
+      "description": "A beautifully illustrated activity workbook filled with pattern matching, counting labyrinths, shape puzzles, and fun visual math games for early learners.",
+      "ageGroup": "5-9 Years",
+      "pages": 44,
+      "language": "Bilingual (English & Telugu)",
+      "fileSize": "5.1 MB",
+      "downloadUrl": "/files/books/fln-math-activity-book.pdf",
+      "downloadCount": 4120,
+      "rating": 5,
+      "isFeatured": true,
+      "learningOutcomes": [
+        "Foundational numeracy and number sense",
+        "Visual-spatial pattern recognition",
+        "Fine motor drawing and coloring skills"
+      ]
+    },
+    {
+      "id": "book-4",
+      "slug": "golden-tales-of-telangana",
+      "title": "Golden Heritage: Folk Tales for Children",
+      "author": "G. Nareshkumar",
+      "category": "Cultural Heritage",
+      "coverImage": "/images/book-folk-tales.jpg",
+      "description": "Enchanting traditional folklore, legends of honesty, and timeless parables passed down through generations, reimagined with rich modern children's illustrations.",
+      "ageGroup": "7-13 Years",
+      "pages": 48,
+      "language": "English",
+      "fileSize": "5.7 MB",
+      "downloadUrl": "/files/books/golden-tales-heritage.pdf",
+      "downloadCount": 1980,
+      "rating": 4.9,
+      "isFeatured": true,
+      "learningOutcomes": [
+        "Appreciation of cultural folklore and heritage",
+        "Ethical moral development",
+        "Story structure and narrative comprehension"
+      ]
+    },
+    {
+      "id": "book-5",
+      "slug": "rhymes-and-rhythms-for-little-singers",
+      "title": "Rhymes & Rhythms: Poetry for Young Voices",
+      "author": "Prerana Children's Collective",
+      "category": "Language & Poetry",
+      "coverImage": "/images/book-rhymes-poetry.jpg",
+      "description": "Lively poems about nature, animals, school days, and family love. Includes phonetic guides, joyful rhythm verses, and read-aloud prompts.",
+      "ageGroup": "4-8 Years",
+      "pages": 32,
+      "language": "English",
+      "fileSize": "3.9 MB",
+      "downloadUrl": "/files/books/rhymes-and-rhythms.pdf",
+      "downloadCount": 1650,
+      "rating": 4.7,
+      "isFeatured": false,
+      "learningOutcomes": [
+        "Phonemic awareness and rhythm",
+        "Expressive reading and speech fluency",
+        "Creativity in rhyme generation"
+      ]
+    }
+  ],
+  "activities": [
+    {
+      "id": "act-1",
+      "slug": "eco-friendly-vinayaka-clay-workshop",
+      "title": "Eco-Friendly Clay Vinayaka Making Workshop",
+      "category": "Eco & Nature",
+      "date": "September 2026",
+      "location": "Gandhi Chowk & Community Centers, Khammam",
+      "image": "/images/act-clay-ganesha.jpg",
+      "description": "Over 350 rural school children learned the traditional art of sculpting Ganesha idols using pure natural river clay and vegetable seed inserts instead of harmful plaster of Paris or chemical paints.",
+      "attendeesCount": 350,
+      "highlights": [
+        "100% natural clay sculpting techniques taught by local artisans",
+        "Seed-ball Ganesha concept where idols grow into plants after immersion",
+        "Awareness session on protecting local water bodies and lakes",
+        "Free distribution of clay kits and certificates to all participants"
+      ],
+      "status": "Completed"
+    },
+    {
+      "id": "act-2",
+      "slug": "rural-reading-rooms-pilot-launch",
+      "title": "Rural Reading Rooms (RRR) Knowledge Hub Launch",
+      "category": "Rural Reading Rooms",
+      "date": "August 2026",
+      "location": "Khammam Rural District",
+      "image": "/images/act-reading-room.jpg",
+      "description": "Inauguration of community-based child-friendly libraries equipped with Prerana Digital Magazines, 500+ storybooks, tablet readers, and comfortable reading mats.",
+      "attendeesCount": 500,
+      "highlights": [
+        "Free access to over 500 multilingual storybooks and journals",
+        "Digital reading tablets with audio-assisted story narration",
+        "Weekly reading circles led by trained community volunteer mentors",
+        "Safe and inclusive environment for girls and first-generation learners"
+      ],
+      "status": "Ongoing"
+    },
+    {
+      "id": "act-3",
+      "slug": "young-storytellers-and-art-competition",
+      "title": "District Young Storytellers & Art Conclave",
+      "category": "Competitions",
+      "date": "July 2026",
+      "location": "Town Hall Auditorium, Khammam",
+      "image": "/images/act-story-contest.jpg",
+      "description": "A creative festival celebrating young voices where students submitted original stories, poems, and drawings. Top entries were featured directly in Prerana Magazine Issue 8.",
+      "attendeesCount": 420,
+      "highlights": [
+        "Over 400 entries across 15 government and rural schools",
+        "Panel of senior educators and authors evaluating children's original writings",
+        "Publication opportunity for winning articles in Prerana Digital Magazine",
+        "Trophy and certificate ceremony with Foundation Directors"
+      ],
+      "status": "Completed"
+    },
+    {
+      "id": "act-4",
+      "slug": "stem-curiosity-and-fun-experiments-camp",
+      "title": "Little Einstein Science & Curiosity Camp",
+      "category": "Workshops",
+      "date": "October 2026 (Upcoming)",
+      "location": "Zilla Parishad High Schools, Khammam",
+      "image": "/images/book-stem-wonders.jpg",
+      "description": "An interactive upcoming mobile lab workshop designed to make physics, astronomy, and biology engaging through hands-on toy-making and optical illusions.",
+      "attendeesCount": 600,
+      "highlights": [
+        "Solar telescope demonstrations and stargazing basics",
+        "Cardboard microscope assembly and pond water viewing",
+        "Interactive physics toys: Paper airplanes, balloon rockets & windmills",
+        "Mentorship by enthusiastic engineering and science volunteers"
+      ],
+      "status": "Upcoming"
+    },
+    {
+      "id": "act-akshara-abhyas",
+      "slug": "prerana-akshara-abhyas",
+      "title": "Prerana Akshara Abhyas",
+      "category": "Community & Culture",
+      "date": "June 2026",
+      "location": "Gandhi Nagar Community Center, Khammam",
+      "image": "/images/foundation-signboard.jpeg",
+      "description": "A sacred foundational initiation into the world of learning, reading, and literacy for early childhood learners. Guided by Mrs. Parijatha and G. Nareshkumar, children received custom slate kits, multilingual picture books, and alphabet charts to launch their reading journeys with joy.",
+      "attendeesCount": 320,
+      "highlights": [
+        "Traditional Akshara Abhyas initiation ceremony for young children",
+        "Free distribution of foundational learning kits, slates & storybooks",
+        "Parenting awareness session on phonics and early childhood reading habits",
+        "Interactive storytelling and rhyme recitation with educators"
+      ],
+      "status": "Completed"
+    },
+    {
+      "id": "act-rakshabandhan-old-age-home",
+      "slug": "prerana-big-babies-rakshabandhan-at-old-age-home",
+      "title": "Prerana Big Babies Rakshabandhan at Old Age Home",
+      "category": "Community & Culture",
+      "date": "August 2026",
+      "location": "Sneha Sandhya Vrudhashramam, Khammam",
+      "image": "/images/act-clay-ganesha.jpg",
+      "description": "A touching intergenerational bonding initiative where children, youth, and foundation volunteers visited an old age home to celebrate Rakshabandhan with beloved senior citizens lovingly honored as 'Big Babies'. Children tied handmade rakhis, shared sweets, and listened to timeless folklore.",
+      "attendeesCount": 180,
+      "highlights": [
+        "Intergenerational empathy and moral bonding between kids and grandparents",
+        "Handcrafted rakhis, fruit baskets, and festive sweets shared with elders",
+        "Folk songs and memory sharing circle celebrating elderly wisdom",
+        "Instilling core life values of compassion, respect, and family care"
+      ],
+      "status": "Completed"
+    }
+  ],
+  "dailyActivities": [
+    {
+      "id": "word-1",
+      "type": "word_of_the_day",
+      "date": "2026-10-01",
+      "active": true,
+      "word": "Empathy",
+      "phonetic": "em-puh-thee / ˈɛmpəθi /",
+      "meaning": "The ability to understand and share the feelings of another person. It's about putting yourself in someone else's shoes.",
+      "usageHome": "When my daughter was upset about school, I showed empathy instead of just giving advice.",
+      "usageWork": "Our teacher has so much empathy — she always understands why children behave a certain way.",
+      "simpleSentence": "A little empathy can make someone's tough day much better.",
+      "callToAction": "Practice empathy today — listen, understand, care",
+      "cardImage": "/images/daily/word-empathy.jpg"
+    },
+    {
+      "id": "word-2",
+      "type": "word_of_the_day",
+      "date": "2026-09-30",
+      "active": false,
+      "word": "Resilient",
+      "phonetic": "ree-zil-yent / rɪˈzɪlɪənt /",
+      "meaning": "Strong enough to recover quickly from difficulties, setbacks, or tough times. Someone who doesn't give up easily.",
+      "usageHome": "My son is very resilient — even if he fails a test, he tries harder next time.",
+      "usageWork": "After the power cut spoiled our work, we stayed resilient and started again.",
+      "simpleSentence": "Be resilient, every challenge teaches you something new.",
+      "callToAction": "Keep learning • Keep growing • Believe in yourself!",
+      "cardImage": "/images/daily/word-resilient.jpg"
+    },
+    {
+      "id": "word-3",
+      "type": "word_of_the_day",
+      "date": "2026-09-29",
+      "active": false,
+      "word": "Gratitude",
+      "phonetic": "gra-ti-tood / ˈɡrætɪˌtjuːd /",
+      "meaning": "The feeling of being thankful and appreciating what you have. Recognizing kindness and goodness in your life.",
+      "usageHome": "We teach children to show gratitude by saying thank you with a smile.",
+      "usageWork": "I start my day with gratitude for my family and health.",
+      "simpleSentence": "Expressing gratitude makes both you and others happier.",
+      "callToAction": "Be thankful • Be kind • Be grateful",
+      "cardImage": "/images/daily/word-gratitude.jpg"
+    },
+    {
+      "id": "gita-1",
+      "type": "bhagavad_gita",
+      "date": "2026-10-01",
+      "active": true,
+      "chapterVerse": "Chapter 2, Verse 47",
+      "sanskrit": "कर्मण्येवाधिकारस्ते मा फలేషు కదాచన।\nమా కర్మఫలహేతుర్భూర్మా తే సఙ్గోऽస్త్వకర్మణి॥",
+      "transliteration": "Karmaṇy-evādhikāras te mā phaleṣhu kadāchana,\nmā karma-phala-hetur bhūr mā te saṅgo ’stvakarmaṇi.",
+      "englishMeaning": "You have a right to perform your prescribed duty, but never to the fruits of action. Never consider yourself to be the cause of the results of your activities, nor be attached to inaction.",
+      "teluguMeaning": "కర్తవ్య నిర్వహణలోనే నీకు అధికారం కలదు, ఫలితముపై ఎన్నడూ లేదు. ఫలితానికి నీవే కారణమని భావించకు, అలాగని కర్మను వీడకు.",
+      "practicalLesson": "Focus your full energy and heart into studying and learning, without anxiety about the marks. Honest hard work naturally bears sweet results."
+    },
+    {
+      "id": "gita-2",
+      "type": "bhagavad_gita",
+      "date": "2026-09-30",
+      "active": false,
+      "chapterVerse": "Chapter 6, Verse 5",
+      "sanskrit": "उद्धरेदात्मनात्मानं నాత్మానమవసాదయేత్।\nఆత్మైవ హ్యాత్మనో బంధురాత్మైవ రిపురాత్మనః॥",
+      "transliteration": "Uddhared ātmanātmānaṁ nātmānam avasādayet,\nātmaiva hy ātmano bandhur ātmaiva ripur ātmanaḥ.",
+      "englishMeaning": "Elevate yourself through your own mind, and not degrade yourself. For the mind is the greatest friend of oneself, and a mind left undisciplined is one's greatest enemy.",
+      "teluguMeaning": "నీ మనస్సు ద్వారా నిన్ను నీవే ఉద్ధరించుకోవాలి. కృంగిపోకూడదు. ఎందుకంటే నిగ్రహం ఉన్న మనస్సే మిత్రుడు, క్రమశిక్షణ లేని మనస్సే శత్రువు.",
+      "practicalLesson": "Train your mind to stay calm, focused, and positive. You have the inner power to overcome distractions and achieve your greatest dreams."
+    },
+    {
+      "id": "gita-3",
+      "type": "bhagavad_gita",
+      "date": "2026-09-29",
+      "active": false,
+      "chapterVerse": "Chapter 4, Verse 38",
+      "sanskrit": "न हि ज्ञाనేన సదృశం పవిత్రమిహ విద్యతే।\nతత్స్వయం యోగసంసిద్ధః కాలేనాత్మని విన్దతి॥",
+      "transliteration": "Na hi jñānena sadṛiśaṁ pavitram iha vidyate,\ntat svayaṁ yoga-saṁsiddhaḥ kālenātmani vindati.",
+      "englishMeaning": "Certainly, there is nothing in this world as purifying and sacred as true knowledge. One who attains perfection in selfless action discovers this truth within oneself over time.",
+      "teluguMeaning": "ఈ లోకంలో జ్ఞానముతో సమానమైన పవిత్రమైనది మరేదీ లేదు. నిస్వార్థ కర్మచే పరిపక్వత చెందిన వ్యక్తి కాలక్రమేణా ఆ ఆత్మజ్ఞానాన్ని పొందుతాడు.",
+      "practicalLesson": "Education and truthful understanding are life's greatest treasures. Keep asking curious questions and reading every single day."
+    }
+  ],
+  "blogs": [
+    {
+      "id": "blog-1",
+      "slug": "how-rural-reading-rooms-are-transforming-village-literacy",
+      "title": "How Rural Reading Rooms (RRR) Are Transforming Village Literacy in Telangana",
+      "summary": "A deep dive into our flagship community library initiative that brings storybooks, digital tablets, and peer reading circles to village schools.",
+      "category": "Rural Reading Rooms",
+      "author": {
+        "name": "G. Nareshkumar",
+        "role": "Director & Editor-in-Chief",
+        "image": "/images/editor-nareshkumar.jpeg"
+      },
+      "publishedAt": "2026-08-28",
+      "readTime": "6 min read",
+      "coverImage": "/images/act-reading-room.jpg",
+      "tags": [
+        "Rural Education",
+        "Reading Rooms",
+        "Telangana Literacy",
+        "Community"
+      ],
+      "status": "published",
+      "content": "\n# Transforming Village Classrooms into Joyful Reading Hubs\n\nIn many rural and tribal hamlets across Khammam and neighboring districts, primary schools have dedicated teachers but lack colorful, illustrated storybooks that can ignite a child's natural imagination.\n\nWhen children are only exposed to dry curriculum textbooks, reading often becomes a chore rather than an adventure. At **Prerana Shiksha Foundation**, our mission with the **Rural Reading Rooms (RRR)** initiative is to change this dynamic forever.\n\n## The Three Pillars of an RRR Hub\n\n1. **Vibrant Physical Reading Corners**: We install kid-friendly open bookshelves filled with bilingual storybooks in Telugu and English, featuring large typography and rich illustrations.\n2. **Digital Audio-Visual Reading Tablets**: Tablets preloaded with all editions of *Prerana Digital Magazine* and audio read-aloud storybooks.\n3. **Weekly Peer Reading Circles**: Headed by trained local volunteer mentors and high school student buddies who guide younger learners through phonics and storytelling.\n\n> *\"When a child discovers their first illustrated storybook, a window to the universe swings open. Reading ceases to be an exam burden—it becomes personal empowerment.\"* — **G. Nareshkumar**\n\n## Measurable Community Outcomes\n\nOver the past academic year, schools with active Prerana Reading Rooms reported:\n- A **45% increase in voluntary book reading** during recess and morning assemblies.\n- Measurable improvements in Foundational Literacy and Numeracy (FLN) reading benchmarks.\n- Higher student retention and active parent engagement in village reading festivals.\n\nWe invite village sarpanches, headmasters, and CSR partners to collaborate with us in establishing 100 new Reading Rooms across rural Telangana in 2026–2027.\n    "
+    },
+    {
+      "id": "blog-2",
+      "slug": "bridging-mother-tongue-and-english-in-fln",
+      "title": "Foundational Literacy & Numeracy (FLN): Bridging Mother-Tongue and English for Young Minds",
+      "summary": "Why bilingual storytelling in Telugu and English strengthens cognitive development and builds lifelong academic confidence.",
+      "category": "Foundational Literacy",
+      "author": {
+        "name": "Mrs. Parijatha Venkata Narendra",
+        "role": "Director & Founder",
+        "image": "/images/foundation-signboard.jpeg"
+      },
+      "publishedAt": "2026-08-25",
+      "readTime": "5 min read",
+      "coverImage": "/images/book-math-fln.jpg",
+      "tags": [
+        "FLN",
+        "Bilingual Education",
+        "Telugu",
+        "Early Childhood"
+      ],
+      "status": "published",
+      "content": "\n# The Power of Bilingual Cognitive Scaffolding\n\nEarly childhood educational research globally confirms a vital truth: **children comprehend concepts fastest when introduced through their home language (mother tongue)**. Once concept clarity is established, transferring those skills to a second language like English becomes seamless.\n\nAt Prerana Digital Magazine, every story, science puzzle, and math riddle is curated using bilingual scaffolding.\n\n## How Prerana's Dual-Language Format Works\n\n- **Contextual Side-by-Side Vocabulary**: Key Telugu phrases are presented alongside easy English counterparts with visual cues.\n- **Phonics & Pronunciation Keys**: Helping rural first-generation school-goers develop phonetic accuracy without fear.\n- **Cultural Familiarity**: Word problems use regional fruits like *Sitaphal* (custard apple) and local river names like *Godavari* so math feels relatable.\n\n### Teacher Feedback from Rural Mandals\nPrimary teachers report that children who read bilingual storybooks show 60% less hesitation when speaking simple English sentences in classroom discussions.\n    "
+    },
+    {
+      "id": "blog-3",
+      "slug": "zero-cost-kitchen-science-experiments-for-curious-kids",
+      "title": "Zero-Cost STEM: 5 Exciting Science Experiments Kids Can Do at Home",
+      "summary": "Hands-on science does not require expensive laboratory equipment. Here are 5 fascinating experiments using everyday household items.",
+      "category": "Hands-on STEM",
+      "author": {
+        "name": "G. Nareshkumar",
+        "role": "Editor-in-Chief",
+        "image": "/images/editor-nareshkumar.jpeg"
+      },
+      "publishedAt": "2026-08-20",
+      "readTime": "7 min read",
+      "coverImage": "/images/book-stem-wonders.jpg",
+      "tags": [
+        "STEM",
+        "Kids Science",
+        "Experiments",
+        "Creative Learning"
+      ],
+      "status": "published",
+      "content": "\n# Science is Everywhere Around Us!\n\nChildren are born natural scientists. They ask questions constantly: *Why does smoke go up? Why does oil float on water? How do plants drink water?*\n\nIn every monthly edition of Prerana Magazine, we dedicate a special section to **\"Kitchen Science Wonders\"**—experiments that require ₹0 in lab equipment and teach core physics and chemistry principles.\n\n## 5 Fun Home Experiments\n\n### 1. The Dancing Raisins (Buoyancy & Carbon Dioxide)\n- **Materials**: A glass of soda/carbonated water and 5 raisins.\n- **Observation**: Carbon dioxide bubbles latch onto the rough raisin skin, lifting them to the surface. When the bubbles pop, the raisins sink again.\n\n### 2. Capillary Action in Celery or Flowers (Plant Biology)\n- **Materials**: Water, food coloring, and a fresh white flower or celery stalk.\n- **Principle**: Watch colored water travel up through xylem tubes within 4 hours.\n\n### 3. The Lemon Battery (Chemical Energy to Electricity)\n- **Materials**: 2 lemons, copper coins, and zinc nails.\n- **Takeaway**: Demonstrates how electrolytes generate a mild electrical current.\n\n### 4. Magic Milk Surface Tension\n- **Materials**: Milk plate, food colors, dish soap on a cotton bud.\n- **Effect**: Soap breaks surface tension molecules, creating a dancing swirl of vibrant colors.\n\n### 5. Water Glass Prism (Refraction & Light Spectrum)\n- **Materials**: Sunlight, glass of water, white sheet of paper.\n- **Discovery**: Split pure white sunlight into VIBGYOR rainbows.\n    "
+    },
+    {
+      "id": "blog-4",
+      "slug": "why-cultural-folk-tales-build-moral-character",
+      "title": "Why Cultural Folk Tales Build Moral Character in the Digital Age",
+      "summary": "In a world of short-form social media, timeless folk tales teach timeless values of empathy, honesty, and communal harmony.",
+      "category": "Cultural Heritage",
+      "author": {
+        "name": "Mrs. Parijatha Venkata Narendra",
+        "role": "Director & Founder",
+        "image": "/images/foundation-signboard.jpeg"
+      },
+      "publishedAt": "2026-08-15",
+      "readTime": "5 min read",
+      "coverImage": "/images/book-folk-tales.jpg",
+      "tags": [
+        "Moral Values",
+        "Folk Tales",
+        "Character Building",
+        "Indian Culture"
+      ],
+      "status": "published",
+      "content": "\n# Stories That Anchor Young Hearts\n\nIn an era saturated with screen time, algorithmic shorts, and fast entertainment, children are often starved for stories that nurture emotional intelligence, moral grounding, and cultural roots.\n\nFolk tales from Telangana and Indian heritage—like the wit of Tenali Rama, the kindness of Panchatantra animals, and regional folklore—are not mere bedtime tales. They are sophisticated moral frameworks.\n\n## 3 Core Values Taught by Prerana Stories\n\n1. **Empathy & Mutual Respect**: Stories where the strong protect the vulnerable.\n2. **Honesty as Strength**: Demonstrating that shortcuts in life always crumble before truth.\n3. **Respect for Nature & Elders**: Honoring the ancient trees, rivers, and the wisdom of grandparents.\n\nThrough our free downloadable books like *Golden Tales of Telangana*, we preserve our linguistic heritage while delivering clear, modern moral takeaways.\n    "
+    },
+    {
+      "id": "blog-5",
+      "slug": "the-making-of-chatur-the-tiger-mascot",
+      "title": "Meet Chatur the Tiger: Designing an Educational Mascot with Blue Glasses",
+      "summary": "The creative story behind Chatur, our beloved tiger cub mascot who makes reading fun, friendly, and memorable for children.",
+      "category": "Child Psychology",
+      "author": {
+        "name": "G. Nareshkumar",
+        "role": "Editor-in-Chief",
+        "image": "/images/editor-nareshkumar.jpeg"
+      },
+      "publishedAt": "2026-08-10",
+      "readTime": "4 min read",
+      "coverImage": "/images/mascot-tiger.jpeg",
+      "tags": [
+        "Chatur Tiger",
+        "Mascot",
+        "Child Psychology",
+        "Brand Story"
+      ],
+      "status": "published",
+      "content": "\n# Why Every Learning Platform Needs a Friendly Companion\n\nWhen designing the brand identity for **Prerana Shiksha Foundation**, we asked a fundamental question: *Who will hold the child's hand as they explore difficult math puzzles and new English words?*\n\nThus, **Chatur the Tiger** was born!\n\n## The Symbolism of Chatur\n- **The Tiger**: Represents courage, curiosity, and India's vibrant wildlife heritage.\n- **The Blue Glasses**: Symbolizes wisdom, a love for reading books, and the joy of seeing the world clearly through education.\n- **The Warm Smile**: Removes the fear of failure in academics. Chatur frequently reminds young readers: *\"Mistakes are proof that you are trying!\"*\n\nChildren in over 30 partner schools now recognize Chatur instantly, eagerly looking for his hidden clues and wisdom tips across every magazine page.\n    "
+    },
+    {
+      "id": "blog-6",
+      "slug": "eco-friendly-clay-vinayaka-workshop-impact",
+      "title": "Eco-Friendly Vinayaka: How 300+ Rural Students Sculpted Clay Seed Ganeshas",
+      "summary": "Empowering children to celebrate cultural festivals while actively protecting lakes, rivers, and soil health with seed ball sculpting.",
+      "category": "Eco Initiatives",
+      "author": {
+        "name": "G. Nareshkumar",
+        "role": "Director & Editor-in-Chief",
+        "image": "/images/editor-nareshkumar.jpeg"
+      },
+      "publishedAt": "2026-08-05",
+      "readTime": "5 min read",
+      "coverImage": "/images/act-clay-ganesha.jpg",
+      "tags": [
+        "Eco Workshop",
+        "Clay Ganesha",
+        "Environment",
+        "Student Activities"
+      ],
+      "status": "published",
+      "content": "\n# Hands in the Mud, Seeds in the Heart\n\nTradition and environmental conservation should walk hand in hand. In August 2026, Prerana Shiksha Foundation organized a district-wide **Eco-Friendly Clay Vinayaka Workshop** across rural Khammam schools.\n\n## Workshop Highlights\n- **100% Natural River Silt Clay**: Zero Plaster of Paris (PoP), zero toxic chemical dyes.\n- **Embedded Medicinal & Flowering Seeds**: Each student embedded Tulsi, Neem, or Marigold seeds inside their clay idol.\n- **Immersion in School Pots**: On festival day, rather than polluting local lakes, children immersed the clay idols in garden pots, sprouting green plants within a week!\n\nOver **320 primary and high school students** took home their handcrafted idols, learning the importance of water body preservation firsthand.\n    "
+    },
+    {
+      "id": "blog-7",
+      "slug": "young-storytellers-conclave-nurturing-rural-writers",
+      "title": "Nurturing the Next Generation: Inside the Young Storytellers & Art Conclave",
+      "summary": "How student art submissions from government schools are gaining statewide recognition in Prerana's Young Creators Corner.",
+      "category": "Foundational Literacy",
+      "author": {
+        "name": "Mrs. Parijatha Venkata Narendra",
+        "role": "Director & Founder",
+        "image": "/images/foundation-signboard.jpeg"
+      },
+      "publishedAt": "2026-07-28",
+      "readTime": "6 min read",
+      "coverImage": "/images/act-story-contest.jpg",
+      "tags": [
+        "Young Creators",
+        "Creative Writing",
+        "Art Competition",
+        "Literacy"
+      ],
+      "status": "published",
+      "content": "\n# Every Child Has a Story Waiting to be Heard\n\nWhen we opened the **Young Creators Corner** in Prerana Digital Magazine, we were overwhelmed by the flood of handwritten postcards, poems, and crayon sketches sent by rural school children.\n\nFrom stories about pet cows and village banyan trees to futuristic solar vehicles, their imagination knows no boundaries.\n\n## Celebrating Rural Student Authors\n- In Issue #8, we published Class 6 student **Sahasra's** poem on the village Peepal tree.\n- In Issue #7, Class 5 student **Mohit Karthikeya's** comic strip *The Flying Solar Rickshaw* earned applause from teachers across the district.\n\nWe believe that seeing their own name printed in an official digital publication builds immense self-worth and inspires an entire classroom to pick up a pencil and write.\n    "
+    },
+    {
+      "id": "blog-8",
+      "slug": "parents-guide-to-cultivating-daily-reading-habits",
+      "title": "A Parent's Guide: 7 Proven Ways to Cultivate a Daily Reading Habit in Children",
+      "summary": "Simple, practical strategies for busy parents to replace screen addictions with a lifelong love for books.",
+      "category": "Child Psychology",
+      "author": {
+        "name": "G. Nareshkumar",
+        "role": "Editor-in-Chief",
+        "image": "/images/editor-nareshkumar.jpeg"
+      },
+      "publishedAt": "2026-07-15",
+      "readTime": "6 min read",
+      "coverImage": "/images/book-rhymes-poetry.jpg",
+      "tags": [
+        "Parenting",
+        "Reading Habit",
+        "Child Development",
+        "Education Tips"
+      ],
+      "status": "published",
+      "content": "\n# Raising a Reader in a Screen-Filled World\n\nMany parents frequently ask us: *\"My child spends hours watching mobile videos. How can I get them interested in reading storybooks?\"*\n\nThe good news is that children are naturally drawn to stories. Here are 7 practical techniques practiced by educators:\n\n## 7 Tips for Parents\n\n1. **Establish a 15-Minute 'Bedtime Story Ritual'**: Even 15 minutes of uninterrupted reading before sleep rewires attention spans.\n2. **Make Books Visible & Accessible**: Keep colorful storybooks at child height on low shelves, not locked away in cupboards.\n3. **Model the Behavior**: Let your children see you reading a book or newspaper rather than only staring at smartphones.\n4. **Download Interactive Digital Magazines**: If your child prefers screens, give them high-quality digital e-books and flipbooks like *Prerana Magazine* instead of passive gaming apps.\n5. **Discuss the Story**: Ask questions: *\"What would you have done if you were the tiger?\"* This builds critical thinking.\n6. **Celebrate Small Reading Streaks**: Use sticker charts to celebrate reading 5 books in a month.\n7. **Let Them Pick Their Own Books**: Autonomy in selecting what to read doubles reading enthusiasm!\n    "
+    }
+  ],
+  "staff": [
+    {
+      "id": "staff-1",
+      "name": "G. Nareshkumar",
+      "email": "nareshkumar@preranamagazine.com",
+      "roleTitle": "Director & Editor-in-Chief",
+      "avatar": "/images/editor-nareshkumar.jpeg",
+      "isSuperAdmin": true,
+      "permissions": [
+        "magazines",
+        "books",
+        "activities",
+        "blogs",
+        "leads",
+        "settings",
+        "staff"
+      ],
+      "status": "active",
+      "createdAt": "2026-01-15T00:00:00.000Z"
+    },
+    {
+      "id": "staff-2",
+      "name": "Mrs. Parijatha Venkata Narendra",
+      "email": "parijatha@preranamagazine.com",
+      "roleTitle": "Director & Founder",
+      "avatar": "/images/foundation-signboard.jpeg",
+      "isSuperAdmin": true,
+      "permissions": [
+        "magazines",
+        "books",
+        "activities",
+        "blogs",
+        "leads",
+        "settings",
+        "staff"
+      ],
+      "status": "active",
+      "createdAt": "2026-01-15T00:00:00.000Z"
+    },
+    {
+      "id": "staff-3",
+      "name": "S. Ramana",
+      "email": "ramana.events@preranamagazine.com",
+      "roleTitle": "Field Coordinator & RRR Lead",
+      "avatar": "/images/mascot-tiger.jpeg",
+      "isSuperAdmin": false,
+      "permissions": [
+        "activities",
+        "leads"
+      ],
+      "status": "active",
+      "createdAt": "2026-03-10T00:00:00.000Z"
+    },
+    {
+      "id": "staff-4",
+      "name": "K. Srilatha",
+      "email": "srilatha.editorial@preranamagazine.com",
+      "roleTitle": "Editorial & Content Associate",
+      "avatar": "/images/book-river-riddles.jpg",
+      "isSuperAdmin": false,
+      "permissions": [
+        "magazines",
+        "books",
+        "blogs"
+      ],
+      "status": "active",
+      "createdAt": "2026-04-05T00:00:00.000Z"
+    }
+  ],
+  "team": [
+    {
+      "id": "team-1",
+      "name": "Mrs. Parijatha Venkata Narendra",
+      "role": "Director & Founder",
+      "title": "Visionary & Community Education Leader",
+      "bio": "Passionate educationist and social entrepreneur dedicated to bridging literacy divides in underprivileged areas. She oversees curriculum design, community mobilization, and the Rural Reading Rooms mission.",
+      "image": "/images/founder-parijatha.jpeg",
+      "quote": "Every child has a boundless universe inside their mind. All they need is the gentle spark of a good book and an encouraging word.",
+      "social": {
+        "email": "hello@preranamagazine.com"
+      }
+    },
+    {
+      "id": "team-2",
+      "name": "G. Nareshkumar",
+      "role": "Director & Editor-in-Chief",
+      "title": "Educator & Children's Storyteller",
+      "bio": "Veteran educator, author, and children's content creator. Nareshkumar leads the editorial team of Prerana Digital Magazine, curating stories, moral values, scientific wonders, and joyful learning activities for young minds.",
+      "image": "/images/editor-nareshkumar.jpeg",
+      "quote": "Stories are not just for putting children to sleep; they are for waking up their imagination and building their character.",
+      "social": {
+        "email": "nareshmore2008@gmail.com",
+        "phone": "+91 9640888258"
+      }
+    }
+  ],
+  "leads": [
+    {
+      "id": "lead-1",
+      "type": "workshop",
+      "name": "Srikanth Reddy (Headmaster)",
+      "email": "zphs.khammam.rural@gmail.com",
+      "phone": "+91 9848123456",
+      "schoolName": "Zilla Parishad High School, Khammam Rural",
+      "subject": "Requesting Rural Reading Room Setup",
+      "message": "Our school has 240 primary students. We would love to set up a Prerana Rural Reading Room and host a reading mentorship circle for classes 4 to 7.",
+      "status": "new",
+      "createdAt": "2026-08-30T10:15:00.000Z",
+      "meta": {
+        "activityTitle": "Rural Reading Rooms Setup",
+        "city": "Khammam Rural"
+      }
+    },
+    {
+      "id": "lead-2",
+      "type": "creator",
+      "name": "Smt. Annapurna (Parent)",
+      "email": "annapurna.m@yahoo.com",
+      "phone": "+91 9440987654",
+      "schoolName": "Govt Primary School, Nelakondapalli",
+      "subject": "Student Poem Submission by Sahasra",
+      "message": "My daughter Sahasra (Class 5) wrote a poem titled 'My Little Peepal Tree' and made a drawing. We would be grateful if you could consider it for October issue.",
+      "status": "new",
+      "createdAt": "2026-08-30T09:30:00.000Z",
+      "meta": {
+        "ageOrClass": "Class 5 (10 Years)",
+        "submissionType": "Poem & Art",
+        "city": "Nelakondapalli"
+      }
+    },
+    {
+      "id": "lead-3",
+      "type": "contact",
+      "name": "P. Raghava Rao",
+      "email": "raghava.rotary@gmail.com",
+      "phone": "+91 9989012345",
+      "subject": "CSR Collaboration for 5 Village Libraries",
+      "message": "We represent Rotary Club Khammam. We are interested in partnering with Prerana Shiksha Foundation to sponsor storybook sets for 5 rural schools in our taluk.",
+      "status": "contacted",
+      "createdAt": "2026-08-29T16:45:00.000Z",
+      "meta": {
+        "city": "Khammam"
+      }
+    },
+    {
+      "id": "lead-4",
+      "type": "newsletter",
+      "name": "K. Swarna Latha (Teacher)",
+      "email": "swarna.teacher@gmail.com",
+      "phone": "+91 9640112233",
+      "subject": "Monthly Magazine Alerts",
+      "message": "Subscribed for instant WhatsApp & Email magazine PDF release links.",
+      "status": "resolved",
+      "createdAt": "2026-08-29T14:10:00.000Z",
+      "meta": {
+        "city": "Madhira"
+      }
+    }
+  ],
+  "settings": {
+    "name": "Prerana Digital Magazine",
+    "fullName": "Prerana Digital Children's Magazine",
+    "foundationName": "Prerana Shiksha Foundation",
+    "tagline": "Inspire • Explore • Empower",
+    "foundationTagline": "Empowering Minds. Inspiring Futures.",
+    "description": "Prerana Digital Children's Magazine — a creative initiative by Prerana Shiksha Foundation to inspire young minds through stories, knowledge, and imagination.",
+    "url": "https://www.preranamagazine.com",
+    "email": "hello@preranamagazine.com",
+    "phone": "+91 9640888258",
+    "address": {
+      "street": "3-3-138, 139, Gandhi Nagar, Trunk Road",
+      "city": "Khammam",
+      "state": "Telangana",
+      "zip": "507003",
+      "country": "India"
+    },
+    "social": {
+      "instagram": "https://www.instagram.com/prerana_children",
+      "email": "mailto:hello@preranamagazine.com",
+      "whatsapp": "https://wa.me/919640888258",
+      "whatsappChannel": "https://whatsapp.com/channel/0029Vb7L8jxBadmadcRZdK2u"
+    },
+    "legal": {
+      "cin": "U85499TS2026NPL215194",
+      "darpanId": "TS/2026/1087377",
+      "entityType": "Section 8 Company (Non-Profit)"
+    },
+    "founders": [
+      {
+        "name": "G. Nareshkumar",
+        "role": "Director & Editor-in-Chief",
+        "description": "Educator & Children's Storyteller. Dedicated to inspiring young minds through stories, culture, and curiosity."
+      },
+      {
+        "name": "Mrs. Parijatha Venkata Narendra",
+        "role": "Director & Founder",
+        "description": "Passionate about empowering communities through education and nurturing the next generation of learners."
+      }
+    ]
+  },
+  "updatedAt": "2026-09-18T07:02:09.765Z"
+}
