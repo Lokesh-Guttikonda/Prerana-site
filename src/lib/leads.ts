@@ -1,6 +1,6 @@
 export interface Lead {
   id: string;
-  type: "contact" | "workshop" | "creator" | "newsletter";
+  type: "contact" | "workshop" | "creator" | "newsletter" | "handwriting" | "support";
   name: string;
   email: string;
   phone: string;
@@ -83,32 +83,36 @@ export const INITIAL_LEADS: Lead[] = [
 
 const LEADS_STORAGE_KEY = "prerana_leads_data";
 
+/** Pure local read (never fires an async GET race that can overwrite optimistic state) */
 export function getStoredLeads(): Lead[] {
   if (typeof window === "undefined") return INITIAL_LEADS;
   try {
     const data = localStorage.getItem(LEADS_STORAGE_KEY);
-    // Always perform non-blocking background sync from server API
-    fetch("/api/leads")
-      .then((res) => res.json())
-      .then((res) => {
-        if (res.success && Array.isArray(res.leads)) {
-          localStorage.setItem(LEADS_STORAGE_KEY, JSON.stringify(res.leads));
-          if (typeof window !== "undefined") {
-            window.dispatchEvent(new Event("prerana_leads_updated"));
-          }
-        }
-      })
-      .catch(() => {});
-
     if (!data) {
       localStorage.setItem(LEADS_STORAGE_KEY, JSON.stringify(INITIAL_LEADS));
       return INITIAL_LEADS;
     }
     const parsed = JSON.parse(data);
     return Array.isArray(parsed) ? parsed : INITIAL_LEADS;
-  } catch (e) {
+  } catch {
     return INITIAL_LEADS;
   }
+}
+
+/** Explicit server reconciliation helper for admin views */
+export async function syncLeadsFromServer(): Promise<Lead[]> {
+  try {
+    const res = await fetch("/api/leads");
+    const json = await res.json();
+    if (json.success && Array.isArray(json.leads)) {
+      if (typeof window !== "undefined") {
+        localStorage.setItem(LEADS_STORAGE_KEY, JSON.stringify(json.leads));
+        window.dispatchEvent(new Event("prerana_leads_updated"));
+      }
+      return json.leads;
+    }
+  } catch {}
+  return getStoredLeads();
 }
 
 export function saveLead(lead: Omit<Lead, "id" | "createdAt" | "status"> & { status?: Lead["status"] }): Lead {
@@ -126,12 +130,13 @@ export function saveLead(lead: Omit<Lead, "id" | "createdAt" | "status"> & { sta
       localStorage.setItem(LEADS_STORAGE_KEY, JSON.stringify(updated));
       window.dispatchEvent(new Event("prerana_leads_updated"));
 
-      // Send to server database API
       fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(newLead),
-      }).catch((err) => console.warn("Notice: Server API sync queued", err));
+      })
+        .then((res) => res.json())
+        .catch((err) => console.warn("Notice: Server API sync queued", err));
     } catch (e) {
       console.error("Error saving lead", e);
     }

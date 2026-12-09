@@ -90,7 +90,7 @@ export default function AdminBlogsPage() {
   const [summary, setSummary] = useState("");
   const [content, setContent] = useState("");
   const [readTime, setReadTime] = useState("5 min read");
-  const [coverImage, setCoverImage] = useState("/images/act-reading-room.jpg");
+  const [coverImage, setCoverImage] = useState("/images/act-reading-room-formal.jpg");
   const [tags, setTags] = useState("Literacy, Education, Rural");
   const [status, setStatus] = useState<BlogPost["status"]>("published");
   const [authorName, setAuthorName] = useState("G. Nareshkumar");
@@ -125,25 +125,25 @@ export default function AdminBlogsPage() {
         return {
           name: "Mrs. Parijatha Venkata Narendra",
           role: "Director & Founder",
-          image: "/images/founder-parijatha.jpeg",
+          image: "/images/founder-parijatha-portrait.jpg",
         };
       case "K. Srilatha":
         return {
           name: "K. Srilatha",
           role: "Editorial & Content Associate",
-          image: "/images/editor-nareshkumar.jpeg",
+          image: "/images/editor-nareshkumar-portrait.jpg",
         };
       case "Guest Educator":
         return {
           name: "Prerana Education Desk",
           role: "Guest Contributor",
-          image: "/images/editor-nareshkumar.jpeg",
+          image: "/images/editor-nareshkumar-portrait.jpg",
         };
       default:
         return {
           name: "G. Nareshkumar",
           role: "Director & Editor-in-Chief",
-          image: "/images/editor-nareshkumar.jpeg",
+          image: "/images/editor-nareshkumar-portrait.jpg",
         };
     }
   };
@@ -155,7 +155,7 @@ export default function AdminBlogsPage() {
     setSummary("");
     setContent("");
     setReadTime("5 min read");
-    setCoverImage("/images/act-reading-room.jpg");
+    setCoverImage("/images/act-reading-room-formal.jpg");
     setTags("Literacy, Education, Rural");
     setStatus("published");
     setAuthorName("G. Nareshkumar");
@@ -469,13 +469,19 @@ export default function AdminBlogsPage() {
                       onChange={(e) => setCoverImage(e.target.value)}
                       className="w-full px-3.5 py-2 rounded-xl border border-warm-200 text-xs focus:outline-none focus:ring-2 focus:ring-saffron-400"
                     >
-                      <option value="/images/act-reading-room.jpg">Reading Room Photo</option>
-                      <option value="/images/act-clay-ganesha.jpg">Clay Ganesha Workshop</option>
-                      <option value="/images/act-story-contest.jpg">Young Storytellers</option>
-                      <option value="/images/book-stem-wonders.jpg">STEM Science</option>
-                      <option value="/images/book-math-fln.jpg">FLN Math</option>
-                      <option value="/images/book-folk-tales.jpg">Cultural Folk Tales</option>
-                      {coverImage.startsWith("/uploads/") && (
+                      <option value="/images/act-reading-room-formal.jpg">Reading Room Illustration</option>
+                      <option value="/images/program-handwriting.jpg">Prerana Handwriting Program</option>
+                      <option value="/images/women-empowerment.jpg">Women Empowerment Wing</option>
+                      <option value="/images/act-clay-workshop-formal.jpg">Clay Ganesha Workshop</option>
+                      <option value="/images/act-story-contest-formal.jpg">Young Storytellers</option>
+                      <option value="/images/act-akshara-abhyas.jpg">Akshara Abhyas Classroom</option>
+                      <option value="/images/hero-students-wonder.jpg">Children &amp; Chatur Reading</option>
+                      <option value="/images/act-gita-outdoors.jpg">Outdoor Bhagavad Gita Circle</option>
+                      <option value="/images/mascot-tiger.jpeg">Chatur the Tiger Mascot</option>
+                      <option value="/images/book-stem-wonders.jpg">STEM Science Book Cover</option>
+                      <option value="/images/book-math-fln.jpg">FLN Math Book Cover</option>
+                      <option value="/images/book-folk-tales.jpg">Cultural Folk Tales Book Cover</option>
+                      {(coverImage.startsWith("/uploads/") || coverImage.startsWith("/api/uploads/")) && (
                         <option value={coverImage}>Uploaded: {coverImage.split("/").pop()}</option>
                       )}
                     </select>

@@ -10,7 +10,7 @@ This package contains **both the public website and the complete admin managemen
 
 ### 📖 Public Experience
 - **Interactive Digital Reader**: Flipbook reader with keyboard navigation (`Left`/`Right` arrow keys), page index, and genuine PDF downloads.
-- **Digital Publications Archive**: Monthly editions (Issue #1 to Issue #8) with real-time filters and search.
+- **Digital Publications Archive**: Monthly editions (Issue #5 to Issue #9) with real-time filters and interactive lightbox viewer.
 - **Free E-Books Library**: Categorized storybooks, STEM experiments, and FLN worksheets with real browser PDF downloads.
 - **Rural Reading Rooms & Field Activities**: Detailed program showcases with school booking forms.
 - **Student Wall of Fame**: Young Creators showcase with interactive poem/story/art submission modal.
@@ -30,7 +30,7 @@ This package contains **both the public website and the complete admin managemen
 ## 🛠️ Tech Stack & Architecture
 
 - **Framework**: Next.js 16 (App Router) + React 19 + TypeScript
-- **Styling**: Tailwind CSS v4 (Saffron & Golden Yellow brand palette)
+- **Styling**: Tailwind CSS v4 (Sunlit Botanical Ivory, Sage Mist, Deep Forest Emerald & Diya Gold palette)
 - **Animations**: Framer Motion
 - **Icons**: Lucide React
 - **UI Primitives**: Radix UI with Slot (`asChild`) polymorphism
@@ -81,4 +81,5 @@ pm2 startup
 - **CIN**: `U85499TS2026NPL215194`
 - **NITI Aayog NGO Darpan ID**: `TS/2026/1087377`
 - **Registered Office**: 3-3-138, 139, Gandhi Nagar, Trunk Road, Khammam, Telangana - 507003
-- **Contact**: +91 9640888258 | hello@preranamagazine.com
+- **Website**: `https://www.preranashikshafoundation.com`
+- **Contact**: +91 9640888258 | hello@preranashikshafoundation.com

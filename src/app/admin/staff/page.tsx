@@ -98,7 +98,7 @@ export default function AdminStaffPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [roleTitle, setRoleTitle] = useState("");
-  const [avatar, setAvatar] = useState("/images/editor-nareshkumar.jpeg");
+  const [avatar, setAvatar] = useState("/images/editor-nareshkumar-portrait.jpg");
   const [isSuperAdmin, setIsSuperAdmin] = useState(false);
   const [selectedPermissions, setSelectedPermissions] = useState<string[]>(["magazines"]);
   const [status, setStatus] = useState<StaffUser["status"]>("active");
@@ -108,7 +108,7 @@ export default function AdminStaffPage() {
     setName("");
     setEmail("");
     setRoleTitle("");
-    setAvatar("/images/editor-nareshkumar.jpeg");
+    setAvatar("/images/editor-nareshkumar-portrait.jpg");
     setIsSuperAdmin(false);
     setSelectedPermissions(["magazines", "books"]);
     setStatus("active");
@@ -120,7 +120,7 @@ export default function AdminStaffPage() {
     setName(staff.name);
     setEmail(staff.email);
     setRoleTitle(staff.roleTitle);
-    setAvatar(staff.avatar || "/images/editor-nareshkumar.jpeg");
+    setAvatar(staff.avatar || "/images/editor-nareshkumar-portrait.jpg");
     setIsSuperAdmin(staff.isSuperAdmin);
     setSelectedPermissions(staff.permissions);
     setStatus(staff.status);
@@ -372,7 +372,7 @@ export default function AdminStaffPage() {
                   <input
                     type="email"
                     required
-                    placeholder="e.g. ramana@preranamagazine.com"
+                    placeholder="e.g. ramana@preranashikshafoundation.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-warm-200 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-400"
@@ -412,8 +412,8 @@ export default function AdminStaffPage() {
                   onChange={(e) => setAvatar(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl border border-warm-200 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-400"
                 >
-                  <option value="/images/editor-nareshkumar.jpeg">Director G. Nareshkumar Photo</option>
-                  <option value="/images/founder-parijatha.jpeg">Director Mrs. Parijatha Photo</option>
+                  <option value="/images/editor-nareshkumar-portrait.jpg">Director G. Nareshkumar Photo</option>
+                  <option value="/images/founder-parijatha-portrait.jpg">Director Mrs. Parijatha Photo</option>
                   <option value="/images/foundation-signboard.jpeg">Foundation Board Photo</option>
                   <option value="/images/book-river-riddles.jpg">Editorial Portrait</option>
                 </select>

@@ -4,6 +4,8 @@ import { ACTIVITIES, Activity } from "@/data";
 import { getDb } from "@/lib/db";
 import { ActivityDetailClient } from "@/components/activities/ActivityDetailClient";
 
+export const dynamic = "force-dynamic";
+
 interface PageProps {
   params: Promise<{ slug: string }>;
 }

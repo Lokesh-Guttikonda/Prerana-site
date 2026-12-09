@@ -4,6 +4,8 @@ import { BlogDetailClient } from "@/components/blog/BlogDetailClient";
 import { INITIAL_BLOGS } from "@/data/blogs";
 import { getDb } from "@/lib/db";
 
+export const dynamic = "force-dynamic";
+
 interface Props {
   params: Promise<{ slug: string }>;
 }

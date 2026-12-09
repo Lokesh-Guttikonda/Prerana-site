@@ -413,7 +413,7 @@ export default function AdminBooksPage() {
                     <option value="/images/book-math-fln.jpg">Fun with FLN Math</option>
                     <option value="/images/book-folk-tales.jpg">Golden Tales of Telangana</option>
                     <option value="/images/book-rhymes-poetry.jpg">Rhymes and Rhythms</option>
-                    {coverImage.startsWith("/uploads/") && (
+                    {(coverImage.startsWith("/uploads/") || coverImage.startsWith("/api/uploads/")) && (
                       <option value={coverImage}>Uploaded: {coverImage.split("/").pop()}</option>
                     )}
                   </select>

@@ -4,20 +4,10 @@ import { useState, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import {
-  Search,
-  BookOpen,
-  Calendar,
-  Clock,
-  ArrowRight,
-  Sparkles,
-  Tag,
-  Share2,
-} from "lucide-react";
+import { Search, Calendar, Clock, ArrowRight } from "lucide-react";
 import { BlogPost } from "@/data/blogs";
 import { useLiveBlogs } from "@/lib/live-data";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { Button } from "@/components/ui/Button";
 
 interface Props {
   initialBlogs: BlogPost[];
@@ -55,50 +45,61 @@ export function BlogListClient({ initialBlogs }: Props) {
   const featuredPost = blogs[0];
 
   return (
-    <div className="pt-28 md:pt-32 pb-24 bg-gradient-to-b from-cream-50 via-white to-amber-50/20 min-h-screen">
+    <div className="pt-28 md:pt-32 pb-24 bg-gradient-to-b from-sage-100/70 via-ivory-50 to-ivory-50 min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Header */}
         <SectionHeading
-          badge="Prerana Insights & Stories"
+          as="h1"
+          badge="Prerana Insights & Journal"
           title="Articles, Insights & Educational Stories"
-          subtitle="Explore thought leadership on rural literacy, child learning psychology, hands-on STEM guides, and community initiatives."
+          subtitle="Thought leadership on foundational literacy, child learning psychology, hands-on STEM ideas, and grassroots initiatives."
         />
 
-        {/* Featured Hero Article */}
         {featuredPost && selectedCategory === "All" && searchQuery === "" && (
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-16 bg-white rounded-3xl overflow-hidden border border-saffron-200 shadow-xl hover:shadow-2xl transition-all grid grid-cols-1 lg:grid-cols-12 group"
+            className="mb-14 botanical-card overflow-hidden grid grid-cols-1 lg:grid-cols-12 group"
           >
-            <div className="lg:col-span-7 relative aspect-[16/10] lg:aspect-auto min-h-[280px] sm:min-h-[360px] overflow-hidden bg-amber-100">
+            <div
+              className={`lg:col-span-7 relative aspect-[16/10] lg:aspect-auto min-h-[280px] sm:min-h-[360px] overflow-hidden ${
+                featuredPost.coverImage.includes("mascot-tiger")
+                  ? "bg-white"
+                  : "bg-gradient-to-br from-sage-50 to-ivory-100"
+              }`}
+            >
               <Image
                 src={featuredPost.coverImage}
                 alt={featuredPost.title}
                 fill
-                className="object-cover group-hover:scale-105 transition-transform duration-700"
+                sizes="(max-width: 1024px) 100vw, 680px"
+                className={
+                  featuredPost.coverImage.includes("mascot-tiger") ||
+                  featuredPost.coverImage.includes("/book-") ||
+                  featuredPost.coverImage.includes("/mag-cover-")
+                    ? "object-contain p-5 group-hover:scale-105 transition-transform duration-700"
+                    : "object-cover object-[50%_28%] group-hover:scale-105 transition-transform duration-700"
+                }
                 priority
               />
-              <div className="absolute top-4 left-4 bg-saffron-600 text-white text-xs font-bold px-3 py-1.5 rounded-full shadow">
+              <div className="absolute top-4 left-4 bg-forest-800 text-diya-200 text-xs font-bold px-3.5 py-1.5 rounded-full shadow">
                 ★ Featured Article
               </div>
             </div>
 
-            <div className="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between">
+            <div className="lg:col-span-5 p-6 sm:p-10 flex flex-col justify-between bg-white">
               <div className="space-y-3">
                 <div className="flex items-center gap-3 text-xs text-warm-500 font-medium">
-                  <span className="bg-golden-100 text-golden-800 font-bold px-2.5 py-0.5 rounded-full">
+                  <span className="bg-sage-100 text-forest-800 font-bold px-2.5 py-0.5 rounded-full border border-sage-200">
                     {featuredPost.category}
                   </span>
                   <span className="flex items-center gap-1">
-                    <Clock className="w-3.5 h-3.5 text-saffron-600" />
+                    <Clock className="w-3.5 h-3.5 text-forest-700" />
                     {featuredPost.readTime}
                   </span>
                 </div>
 
                 <Link href={`/blog/${featuredPost.slug}`}>
-                  <h2 className="text-2xl sm:text-3xl font-bold font-heading text-warm-900 hover:text-saffron-600 transition-colors leading-tight">
+                  <h2 className="text-2xl sm:text-3xl font-bold font-heading text-forest-950 hover:text-forest-700 transition-colors leading-tight">
                     {featuredPost.title}
                   </h2>
                 </Link>
@@ -108,25 +109,26 @@ export function BlogListClient({ initialBlogs }: Props) {
                 </p>
               </div>
 
-              <div className="pt-6 border-t border-warm-100 flex items-center justify-between mt-6">
+              <div className="pt-6 border-t border-sage-100 flex items-center justify-between mt-6">
                 <div className="flex items-center gap-3">
-                  <div className="relative w-10 h-10 rounded-full overflow-hidden border border-saffron-300">
+                  <div className="relative w-10 h-10 rounded-full overflow-hidden border border-sage-200 bg-[#F8F5EF] shrink-0">
                     <Image
                       src={featuredPost.author.image}
                       alt={featuredPost.author.name}
                       fill
-                      className="object-cover"
+                      sizes="40px"
+                      className="object-cover object-top"
                     />
                   </div>
                   <div>
-                    <span className="text-xs font-bold text-warm-900 block">{featuredPost.author.name}</span>
+                    <span className="text-xs font-bold text-forest-950 block">{featuredPost.author.name}</span>
                     <span className="text-[11px] text-warm-500 block">{featuredPost.author.role}</span>
                   </div>
                 </div>
 
-                <Link 
+                <Link
                   href={`/blog/${featuredPost.slug}`}
-                  className="inline-flex items-center justify-center gap-1 rounded-xl bg-saffron-500 px-4 py-2 text-sm font-bold text-white shadow-warm hover:bg-saffron-600 transition-colors"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl btn-forest-primary px-4 py-2 text-sm font-bold"
                 >
                   <span>Read Article</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -136,11 +138,9 @@ export function BlogListClient({ initialBlogs }: Props) {
           </motion.div>
         )}
 
-        {/* Filter Controls & Search */}
-        <div className="bg-white rounded-3xl p-6 border border-saffron-100 shadow-sm mb-12 space-y-4">
+        {/* Filters */}
+        <div className="bg-white rounded-2xl p-5 border border-sage-200 shadow-xs mb-12">
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-            
-            {/* Category Filter Pills */}
             <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
               {CATEGORIES.map((cat) => (
                 <button
@@ -148,8 +148,8 @@ export function BlogListClient({ initialBlogs }: Props) {
                   onClick={() => setSelectedCategory(cat)}
                   className={`py-2 px-4 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                     selectedCategory === cat
-                      ? "bg-gradient-to-r from-saffron-500 to-golden-500 text-white shadow-sm"
-                      : "bg-warm-50 text-warm-700 hover:bg-warm-100"
+                      ? "bg-forest-700 text-white shadow-xs"
+                      : "bg-sage-50 text-forest-800 hover:bg-sage-100 border border-sage-200"
                   }`}
                 >
                   {cat}
@@ -157,7 +157,6 @@ export function BlogListClient({ initialBlogs }: Props) {
               ))}
             </div>
 
-            {/* Search Input */}
             <div className="relative w-full md:w-72 shrink-0">
               <Search className="w-4 h-4 text-warm-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
@@ -166,33 +165,45 @@ export function BlogListClient({ initialBlogs }: Props) {
                 aria-label="Search articles and topics"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-warm-50 border border-warm-200 text-xs focus:outline-none focus:ring-2 focus:ring-saffron-400"
+                className="w-full pl-9 pr-4 py-2.5 rounded-xl bg-ivory-50 border border-sage-200 text-xs focus:outline-none focus:ring-2 focus:ring-forest-600"
               />
             </div>
-
           </div>
         </div>
 
-        {/* Blog Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Articles Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
           {filteredBlogs.map((post, idx) => (
             <motion.article
               key={post.id}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ delay: idx * 0.08 }}
-              whileHover={{ y: -6 }}
-              className="bg-white rounded-3xl overflow-hidden border border-saffron-200/80 shadow-sm hover:shadow-xl transition-all flex flex-col group"
+              transition={{ delay: idx * 0.06 }}
+              className="botanical-card overflow-hidden flex flex-col group"
             >
-              <Link href={`/blog/${post.slug}`} className="relative aspect-[16/10] w-full bg-amber-50 overflow-hidden block">
+              <Link
+                href={`/blog/${post.slug}`}
+                className={`relative aspect-[16/10] w-full overflow-hidden block ${
+                  post.coverImage.includes("mascot-tiger")
+                    ? "bg-white border-b border-sage-100"
+                    : "bg-gradient-to-br from-sage-50 to-ivory-100"
+                }`}
+              >
                 <Image
                   src={post.coverImage}
                   alt={post.title}
                   fill
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  sizes="(max-width: 768px) 92vw, 380px"
+                  className={
+                    post.coverImage.includes("mascot-tiger") ||
+                    post.coverImage.includes("/book-") ||
+                    post.coverImage.includes("/mag-cover-")
+                      ? "object-contain p-4 group-hover:scale-105 transition-transform duration-500"
+                      : "object-cover object-[50%_28%] group-hover:scale-105 transition-transform duration-500"
+                  }
                 />
-                <div className="absolute top-3 left-3 bg-white/95 px-3 py-1 rounded-full text-xs font-bold text-saffron-800 shadow">
+                <div className="absolute top-3 left-3 bg-white/95 px-3 py-1 rounded-full text-xs font-bold text-forest-800 shadow border border-sage-200">
                   {post.category}
                 </div>
               </Link>
@@ -200,18 +211,18 @@ export function BlogListClient({ initialBlogs }: Props) {
               <div className="p-6 flex flex-col flex-grow">
                 <div className="flex items-center gap-3 text-[11px] text-warm-500 font-semibold mb-2">
                   <span className="flex items-center gap-1">
-                    <Calendar className="w-3.5 h-3.5 text-saffron-600" />
+                    <Calendar className="w-3.5 h-3.5 text-forest-700" />
                     {new Date(post.publishedAt).toLocaleDateString("en-IN", { month: "short", day: "numeric", year: "numeric" })}
                   </span>
                   <span>•</span>
                   <span className="flex items-center gap-1">
-                    <Clock className="w-3.5 h-3.5 text-golden-600" />
+                    <Clock className="w-3.5 h-3.5 text-diya-600" />
                     {post.readTime}
                   </span>
                 </div>
 
                 <Link href={`/blog/${post.slug}`}>
-                  <h3 className="text-lg font-bold font-heading text-warm-900 mb-2.5 group-hover:text-saffron-600 transition-colors line-clamp-2 leading-snug">
+                  <h3 className="text-lg font-bold font-heading text-forest-950 mb-2.5 group-hover:text-forest-700 transition-colors line-clamp-2 leading-snug">
                     {post.title}
                   </h3>
                 </Link>
@@ -222,21 +233,21 @@ export function BlogListClient({ initialBlogs }: Props) {
 
                 <div className="flex flex-wrap gap-1.5 mb-4">
                   {(post.tags || []).slice(0, 3).map((tag) => (
-                    <span key={tag} className="text-[10px] font-semibold bg-warm-100 text-warm-700 px-2 py-0.5 rounded-md">
+                    <span key={tag} className="text-[10px] font-semibold bg-sage-100 text-forest-800 px-2 py-0.5 rounded-md">
                       #{tag}
                     </span>
                   ))}
                 </div>
 
-                <div className="pt-4 border-t border-warm-100 flex items-center justify-between mt-auto">
+                <div className="pt-4 border-t border-sage-100 flex items-center justify-between mt-auto">
                   <div className="flex items-center gap-2.5">
-                    <div className="relative w-8 h-8 rounded-full overflow-hidden border border-saffron-200">
-                      <Image src={post.author.image} alt={post.author.name} fill className="object-cover" />
+                    <div className="relative w-8 h-8 rounded-full overflow-hidden border border-sage-200 bg-[#F8F5EF] shrink-0">
+                      <Image src={post.author.image} alt={post.author.name} fill sizes="32px" className="object-cover object-top" />
                     </div>
-                    <span className="text-xs font-bold text-warm-800">{post.author.name}</span>
+                    <span className="text-xs font-bold text-forest-900">{post.author.name}</span>
                   </div>
 
-                  <Link href={`/blog/${post.slug}`} className="text-xs font-bold text-saffron-600 hover:text-saffron-700 flex items-center gap-1">
+                  <Link href={`/blog/${post.slug}`} className="text-xs font-bold text-forest-700 hover:text-forest-900 flex items-center gap-1">
                     <span>Read More</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
@@ -245,7 +256,6 @@ export function BlogListClient({ initialBlogs }: Props) {
             </motion.article>
           ))}
         </div>
-
       </div>
     </div>
   );

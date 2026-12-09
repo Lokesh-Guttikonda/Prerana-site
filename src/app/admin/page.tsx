@@ -21,7 +21,7 @@ import {
   MessageSquare,
 } from "lucide-react";
 import { MAGAZINES, BOOKS, ACTIVITIES, Magazine, Book, Activity } from "@/data";
-import { getStoredLeads, Lead } from "@/lib/leads";
+import { getStoredLeads, syncLeadsFromServer, Lead } from "@/lib/leads";
 import {
   useLiveMagazines,
   useLiveBooks,
@@ -47,16 +47,17 @@ export default function AdminDashboardPage() {
 
   useEffect(() => {
     loadLeads();
+    syncLeadsFromServer().then((fresh) => setLeads(fresh));
     const handleLeadsUpdate = () => loadLeads();
     window.addEventListener("prerana_leads_updated", handleLeadsUpdate);
     return () => window.removeEventListener("prerana_leads_updated", handleLeadsUpdate);
   }, []);
 
   const totalDownloads =
-    books.reduce((acc, b) => acc + b.downloadCount, 0) +
-    magazines.reduce((acc, m) => acc + m.downloadCount, 0);
+    books.reduce((acc, b) => acc + (b.downloadCount || 0), 0) +
+    magazines.reduce((acc, m) => acc + (m.downloadCount || 0), 0);
   const totalBeneficiaries =
-    activities.reduce((acc, a) => acc + a.attendeesCount, 0) + 5000;
+    activities.reduce((acc, a) => acc + (a.attendeesCount || 0), 0) + 5000;
   const newLeads = leads.filter((l) => l.status === "new");
 
   return (
@@ -78,24 +79,24 @@ export default function AdminDashboardPage() {
 
         <div className="flex flex-wrap items-center gap-3 shrink-0 z-10">
           <Link
-            href="/admin/leads"
-            className="py-3 px-5 rounded-2xl bg-white text-saffron-800 font-bold text-xs sm:text-sm shadow-md hover:bg-amber-50 flex items-center gap-1.5 transition-all active:scale-95"
+            href="/admin/daily-activities"
+            className="py-3 px-5 rounded-2xl bg-white text-saffron-800 font-extrabold text-xs sm:text-sm shadow-md hover:bg-amber-50 flex items-center gap-1.5 transition-all active:scale-95"
           >
-            <Inbox className="w-4 h-4 text-saffron-600" />
-            <span>View Inquiries ({newLeads.length} new)</span>
+            <PlusCircle className="w-4 h-4 text-saffron-600" />
+            <span>Post Word / Moral Story / Fact</span>
           </Link>
           <Link
-            href="/admin/magazines"
+            href="/admin/leads"
             className="py-3 px-5 rounded-2xl bg-warm-900/50 hover:bg-warm-900/70 border border-white/30 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 transition-all active:scale-95"
           >
-            <PlusCircle className="w-4 h-4 text-golden-300" />
-            <span>Upload Magazine</span>
+            <Inbox className="w-4 h-4 text-golden-300" />
+            <span>View Inquiries ({newLeads.length} new)</span>
           </Link>
         </div>
       </div>
 
       {/* Metrics Cards Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-6 gap-4">
         <Link href="/admin/leads" className="block group">
           <div className="bg-white p-4 sm:p-5 rounded-3xl border border-red-200 shadow-sm flex items-center gap-3.5 group-hover:border-red-400 group-hover:shadow-md transition-all">
             <div className="w-11 h-11 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center shrink-0">
@@ -147,7 +148,7 @@ export default function AdminDashboardPage() {
                 {dailyActivities.length} Cards
               </h3>
               <span className="text-[10px] text-teal-700 font-bold flex items-center gap-0.5 mt-0.5">
-                Word & Slokha
+                Words, Stories & Facts
               </span>
             </div>
           </div>

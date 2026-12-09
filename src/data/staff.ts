@@ -14,9 +14,9 @@ export const INITIAL_STAFF: StaffUser[] = [
   {
     id: "staff-1",
     name: "G. Nareshkumar",
-    email: "nareshkumar@preranamagazine.com",
+    email: "nareshkumar@preranashikshafoundation.com",
     roleTitle: "Director & Editor-in-Chief",
-    avatar: "/images/editor-nareshkumar.jpeg",
+    avatar: "/images/editor-nareshkumar-portrait.jpg",
     isSuperAdmin: true,
     permissions: ["magazines", "books", "daily_activities", "activities", "blogs", "leads", "settings", "staff"],
     status: "active",
@@ -25,9 +25,9 @@ export const INITIAL_STAFF: StaffUser[] = [
   {
     id: "staff-2",
     name: "Mrs. Parijatha Venkata Narendra",
-    email: "parijatha@preranamagazine.com",
+    email: "parijatha@preranashikshafoundation.com",
     roleTitle: "Director & Founder",
-    avatar: "/images/founder-parijatha.jpeg",
+    avatar: "/images/founder-parijatha-portrait.jpg",
     isSuperAdmin: true,
     permissions: ["magazines", "books", "daily_activities", "activities", "blogs", "leads", "settings", "staff"],
     status: "active",
@@ -36,7 +36,7 @@ export const INITIAL_STAFF: StaffUser[] = [
   {
     id: "staff-3",
     name: "S. Ramana",
-    email: "ramana.events@preranamagazine.com",
+    email: "ramana.events@preranashikshafoundation.com",
     roleTitle: "Field Coordinator & RRR Lead",
     avatar: "/images/mascot-tiger.jpeg",
     isSuperAdmin: false,
@@ -47,7 +47,7 @@ export const INITIAL_STAFF: StaffUser[] = [
   {
     id: "staff-4",
     name: "K. Srilatha",
-    email: "srilatha.editorial@preranamagazine.com",
+    email: "srilatha.editorial@preranashikshafoundation.com",
     roleTitle: "Editorial & Content Associate",
     avatar: "/images/book-river-riddles.jpg",
     isSuperAdmin: false,

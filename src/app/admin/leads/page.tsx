@@ -21,7 +21,7 @@ import {
   Send,
   RefreshCw,
 } from "lucide-react";
-import { getStoredLeads, updateLeadStatus, deleteLead, Lead } from "@/lib/leads";
+import { getStoredLeads, syncLeadsFromServer, updateLeadStatus, deleteLead, Lead } from "@/lib/leads";
 
 export default function AdminLeadsPage() {
   const [leads, setLeads] = useState<Lead[]>([]);
@@ -37,18 +37,7 @@ export default function AdminLeadsPage() {
 
   useEffect(() => {
     loadLeads();
-
-    fetch("/api/leads")
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.success && Array.isArray(data.leads)) {
-          setLeads(data.leads);
-          try {
-            localStorage.setItem("prerana_leads_data", JSON.stringify(data.leads));
-          } catch (e) {}
-        }
-      })
-      .catch(() => {});
+    syncLeadsFromServer().then((fresh) => setLeads(fresh));
 
     const handleUpdate = () => loadLeads();
     window.addEventListener("prerana_leads_updated", handleUpdate);
@@ -146,8 +135,9 @@ export default function AdminLeadsPage() {
   const counts = {
     all: leads.length,
     new: leads.filter((l) => l.status === "new").length,
-    workshop: leads.filter((l) => l.type === "workshop").length,
+    workshop: leads.filter((l) => l.type === "workshop" || l.type === "handwriting").length,
     creator: leads.filter((l) => l.type === "creator").length,
+    support: leads.filter((l) => l.type === "support").length,
     contact: leads.filter((l) => l.type === "contact").length,
     newsletter: leads.filter((l) => l.type === "newsletter").length,
   };
@@ -156,6 +146,10 @@ export default function AdminLeadsPage() {
     switch (type) {
       case "workshop":
         return <span className="bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-1 rounded-lg">🏫 School Workshop</span>;
+      case "handwriting":
+        return <span className="bg-sky-100 text-sky-800 text-xs font-bold px-2.5 py-1 rounded-lg">✍️ Handwriting Camp</span>;
+      case "support":
+        return <span className="bg-amber-100 text-amber-900 text-xs font-bold px-2.5 py-1 rounded-lg">💛 Funding / Sponsor</span>;
       case "creator":
         return <span className="bg-orange-100 text-orange-800 text-xs font-bold px-2.5 py-1 rounded-lg">🎨 Student Art/Story</span>;
       case "contact":
@@ -249,9 +243,11 @@ export default function AdminLeadsPage() {
           <div className="flex flex-wrap items-center gap-2 w-full lg:w-auto">
             {[
               { key: "all", label: `All (${counts.all})` },
-              { key: "workshop", label: `School Requests (${counts.workshop})` },
+              { key: "handwriting", label: `Handwriting Camps` },
+              { key: "workshop", label: `School Workshops` },
+              { key: "support", label: `Funding Interests (${counts.support})` },
               { key: "creator", label: `Student Creations (${counts.creator})` },
-              { key: "contact", label: `Contact Inquiries (${counts.contact})` },
+              { key: "contact", label: `Inquiries (${counts.contact})` },
               { key: "newsletter", label: `Newsletter (${counts.newsletter})` },
             ].map((t) => (
               <button

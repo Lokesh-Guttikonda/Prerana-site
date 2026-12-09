@@ -130,14 +130,15 @@ export default function AdminMagazinesPage() {
 
   const openCreateModal = () => {
     setEditingMag(null);
-    setIssueNumber(magazinesList.length + 1);
-    setMonthYear("October 2026");
+    const maxIssue = magazinesList.reduce((max, m) => Math.max(max, m.issueNumber || 0), 0);
+    setIssueNumber(maxIssue + 1);
+    setMonthYear("November 2026");
     setTitle("");
     setTheme("");
     setDescription("");
-    setPagesCount(24);
-    setCoverPreview("/images/mag-cover-issue8.jpg");
-    setPdfUrl("/files/prerana-magazine-issue-8.pdf");
+    setPagesCount(28);
+    setCoverPreview("/images/mag-cover-issue9.jpg");
+    setPdfUrl("/files/prerana-magazine-issue-9.pdf");
     setHighlightsText("Special Children's Edition, Curated Stories & Science Puzzles");
     setSegment("toddlers");
     setAgeGroup("4 to 7 Years (Toddlers)");
@@ -456,7 +457,7 @@ export default function AdminMagazinesPage() {
                       <option value="/images/mag-cover-issue7.jpg">Issue #7 Cover</option>
                       <option value="/images/mag-cover-issue6.jpg">Issue #6 Cover</option>
                       <option value="/images/mag-cover-issue5.jpg">Issue #5 Cover</option>
-                      {coverPreview.startsWith("/uploads/") && (
+                      {(coverPreview.startsWith("/uploads/") || coverPreview.startsWith("/api/uploads/")) && (
                         <option value={coverPreview}>Uploaded: {coverPreview.split("/").pop()}</option>
                       )}
                     </select>

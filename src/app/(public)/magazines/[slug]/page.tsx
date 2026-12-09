@@ -4,6 +4,8 @@ import { MAGAZINES, Magazine } from "@/data";
 import { getDb } from "@/lib/db";
 import { MagazineReaderClient } from "@/components/magazines/MagazineReaderClient";
 
+export const dynamic = "force-dynamic";
+
 interface PageProps {
   params: Promise<{ slug: string }>;
 }

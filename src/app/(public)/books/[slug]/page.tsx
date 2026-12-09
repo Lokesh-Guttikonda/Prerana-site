@@ -4,6 +4,8 @@ import { BOOKS, Book } from "@/data";
 import { getDb } from "@/lib/db";
 import { BookDetailClient } from "@/components/books/BookDetailClient";
 
+export const dynamic = "force-dynamic";
+
 interface PageProps {
   params: Promise<{ slug: string }>;
 }

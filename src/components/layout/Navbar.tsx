@@ -1,103 +1,234 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ChevronRight, BookOpen, Sparkles, MessageCircle } from 'lucide-react';
-import { NAV_LINKS } from '@/constants';
+import {
+  Menu,
+  X,
+  ChevronRight,
+  ChevronDown,
+  BookOpen,
+  Sparkles,
+  MessageCircle,
+  HeartHandshake,
+  Search,
+} from 'lucide-react';
 import { cn } from '@/lib/utils';
-import { Button } from '@/components/ui/Button';
+import { QuickSearchModal } from '@/components/shared/QuickSearchModal';
+import { SITE_CONFIG } from '@/constants';
+import { useLiveSettings } from '@/lib/live-data';
+
+const DESKTOP_LINKS = [
+  { label: 'Home', href: '/' },
+  { label: 'Daily Learning', href: '/daily-learning' },
+  { label: 'Magazines', href: '/magazines' },
+  { label: 'E-Books', href: '/books' },
+  {
+    label: 'Programs',
+    href: '/activities',
+    children: [
+      { label: 'Prerana Handwriting', desc: 'Interactive trace pad & school camps', href: '/#handwriting', icon: '✍️' },
+      { label: 'Prerana Akshara Abhyas', desc: 'Mother tongue & national script literacy', href: '/activities/prerana-akshara-abhyas', icon: '📖' },
+      { label: 'Women Empowerment Wing', desc: 'Mothers, educators & girl leaders', href: '/#women-empowerment', icon: '🌸' },
+      { label: 'All Activities & Workshops', desc: 'Field camps, reading rooms & creative arts', href: '/activities', icon: '🎨' },
+      { label: 'Blog & Insights', desc: 'Stories & pedagogy for parents & schools', href: '/blog', icon: '📰' },
+    ],
+  },
+  { label: 'About', href: '/about' },
+  { label: 'Contact', href: '/contact' },
+];
+
+const MOBILE_TILES = [
+  { label: 'Home', href: '/', emoji: '🏠' },
+  { label: 'Daily Learning', href: '/daily-learning', emoji: '🌞' },
+  { label: 'Magazines', href: '/magazines', emoji: '📖' },
+  { label: 'E-Books', href: '/books', emoji: '📚' },
+  { label: 'Handwriting', href: '/#handwriting', emoji: '✍️' },
+  { label: 'Women Wing', href: '/#women-empowerment', emoji: '🌸' },
+  { label: 'Activities', href: '/activities', emoji: '🎨' },
+  { label: 'Journal & Blog', href: '/blog', emoji: '📰' },
+  { label: 'About Us', href: '/about', emoji: '🌿' },
+  { label: 'Contact', href: '/contact', emoji: '✉️' },
+];
 
 export function Navbar() {
+  const settings = useLiveSettings(SITE_CONFIG);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const dropdownRef = useRef<HTMLDivElement | null>(null);
   const pathname = usePathname();
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 15);
-    };
+  const whatsappChannelUrl =
+    settings.social?.whatsappChannel || 'https://whatsapp.com/channel/0029Vb7L8jxBadmadcRZdK2u';
 
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 12);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Close mobile menu when route changes
   useEffect(() => {
     setIsMobileMenuOpen(false);
+    setOpenDropdown(null);
   }, [pathname]);
 
-  const toggleMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
-
-  const navLinksVariants = {
-    hidden: { opacity: 0, x: -20 },
-    visible: (i: number) => ({
-      opacity: 1,
-      x: 0,
-      transition: {
-        delay: i * 0.08,
-        duration: 0.25,
-      },
-    }),
-  };
+  useEffect(() => {
+    const handleOutside = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setOpenDropdown(null);
+      }
+    };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpenDropdown(null);
+        setIsMobileMenuOpen(false);
+      }
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setIsSearchOpen((prev) => !prev);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    window.addEventListener('keydown', handleKey);
+    return () => {
+      document.removeEventListener('mousedown', handleOutside);
+      window.removeEventListener('keydown', handleKey);
+    };
+  }, []);
 
   return (
     <>
       <header
         className={cn(
-          'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
+          'fixed top-0 left-0 right-0 z-[70] transition-all duration-300',
           isScrolled
-            ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-saffron-100'
-            : 'bg-white/80 md:bg-transparent backdrop-blur-sm md:backdrop-blur-none'
+            ? 'bg-white/95 backdrop-blur-md shadow-[0_4px_24px_-8px_rgba(14,58,36,0.12)] border-b border-sage-200'
+            : 'bg-white/92 backdrop-blur-md border-b border-sage-200/80'
         )}
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16 md:h-20">
-            {/* Logo & Brand */}
-            <Link href="/" className="flex items-center gap-3 z-50 group">
-              <div className="relative w-10 h-10 md:w-12 md:h-12 rounded-2xl overflow-hidden border-2 border-saffron-300 shadow-sm bg-white p-0.5 group-hover:scale-105 transition-transform shrink-0">
+        <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16 md:h-[76px] gap-2">
+            {/* Brand Logo & Serif Title */}
+            <Link href="/" className="flex items-center gap-2.5 sm:gap-3 z-50 group shrink-0">
+              <div className="relative w-10 h-10 md:w-12 md:h-12 rounded-full overflow-hidden border-2 border-forest-600/35 ring-2 ring-sage-100 shadow-xs bg-white group-hover:scale-105 transition-transform shrink-0">
                 <Image
                   src="/images/prerana-logo.jpeg"
-                  alt="Prerana Logo"
+                  alt="Prerana Shiksha Foundation Logo"
                   fill
                   className="object-cover"
                   priority
                 />
               </div>
               <div className="flex flex-col">
-                <span className="font-bold text-lg md:text-xl text-warm-900 tracking-tight flex items-center gap-1.5 leading-none">
-                  PRERANA <span aria-hidden="true" className="text-lg">🐯</span>
+                <span className="font-bold font-heading text-[15px] sm:text-[1.1rem] text-forest-900 tracking-tight leading-none">
+                  Prerana Shiksha Foundation
                 </span>
-                <span className="text-[10px] md:text-[11px] font-semibold text-saffron-700 uppercase tracking-wider mt-0.5">
-                  Shiksha Foundation
+                <span className="text-[10px] sm:text-[11px] font-semibold text-forest-700/85 tracking-wide mt-1">
+                  {settings.tagline || 'Inspire • Explore • Empower'}
                 </span>
               </div>
             </Link>
 
-            {/* Desktop Navigation Links */}
-            <nav className="hidden lg:flex items-center gap-7">
-              {NAV_LINKS.map((link) => {
+            {/* Clean Editorial Desktop Navigation */}
+            <nav
+              ref={dropdownRef}
+              aria-label="Main navigation"
+              className="hidden lg:flex items-center gap-0.5 xl:gap-1"
+            >
+              {DESKTOP_LINKS.map((link) => {
                 const isActive =
                   pathname === link.href ||
                   (link.href !== '/' && pathname.startsWith(link.href + '/'));
-                
+
+                if (link.children) {
+                  const isOpen = openDropdown === link.label;
+                  return (
+                    <div
+                      key={link.label}
+                      className="relative"
+                      onMouseEnter={() => setOpenDropdown(link.label)}
+                      onMouseLeave={() => setOpenDropdown(null)}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => setOpenDropdown(isOpen ? null : link.label)}
+                        aria-expanded={isOpen}
+                        className={cn(
+                          'relative text-[13px] font-semibold transition-all py-2 px-2.5 xl:px-3 rounded-lg whitespace-nowrap flex items-center gap-1 cursor-pointer',
+                          isActive || isOpen
+                            ? 'text-forest-800 bg-sage-100/80'
+                            : 'text-warm-700 hover:text-forest-800 hover:bg-sage-50'
+                        )}
+                      >
+                        <span>{link.label}</span>
+                        <ChevronDown className={cn('w-3.5 h-3.5 transition-transform opacity-75', isOpen && 'rotate-180')} />
+                        {isActive && (
+                          <span className="absolute bottom-0.5 left-3 right-3 h-0.5 rounded-full bg-forest-600" />
+                        )}
+                      </button>
+
+                      <AnimatePresence>
+                        {isOpen && (
+                          <motion.div
+                            initial={{ opacity: 0, y: 8, scale: 0.97 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={{ opacity: 0, y: 8, scale: 0.97 }}
+                            transition={{ duration: 0.16 }}
+                            className="absolute left-0 top-full pt-2 w-80 z-50"
+                          >
+                            <div className="bg-white rounded-2xl p-2 shadow-xl border border-sage-200">
+                              {link.children.map((sub) => (
+                                <Link
+                                  key={sub.label}
+                                  href={sub.href}
+                                  onClick={() => setOpenDropdown(null)}
+                                  className="flex items-start gap-3 p-2.5 rounded-xl hover:bg-sage-50 transition-colors group"
+                                >
+                                  <span
+                                    className="w-8 h-8 rounded-lg bg-sage-100 flex items-center justify-center text-base shrink-0"
+                                    aria-hidden="true"
+                                  >
+                                    {sub.icon}
+                                  </span>
+                                  <div>
+                                    <span className="text-xs font-bold text-forest-900 group-hover:text-forest-700 block">
+                                      {sub.label}
+                                    </span>
+                                    <span className="text-[11px] text-warm-500 font-medium block mt-0.5">
+                                      {sub.desc}
+                                    </span>
+                                  </div>
+                                </Link>
+                              ))}
+                            </div>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+                    </div>
+                  );
+                }
+
                 return (
                   <Link
                     key={link.label}
                     href={link.href}
                     className={cn(
-                      'relative text-sm font-bold transition-all py-1 px-1.5 hover:text-saffron-600',
-                      isActive ? 'text-saffron-600' : 'text-warm-700'
+                      'relative text-[13px] font-semibold transition-all py-2 px-2.5 xl:px-3 rounded-lg whitespace-nowrap',
+                      isActive
+                        ? 'text-forest-800 font-bold'
+                        : 'text-warm-700 hover:text-forest-800 hover:bg-sage-50'
                     )}
                   >
-                    {link.label}
+                    <span>{link.label}</span>
                     {isActive && (
-                      <motion.div
-                        layoutId="navbar-indicator"
-                        className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-saffron-500 to-golden-500 rounded-full"
-                        transition={{ type: 'spring', bounce: 0.2, duration: 0.5 }}
+                      <motion.span
+                        layoutId="navbar-active-underline"
+                        className="absolute bottom-0.5 left-3 right-3 h-[2.5px] rounded-full bg-forest-600"
                       />
                     )}
                   </Link>
@@ -105,126 +236,123 @@ export function Navbar() {
               })}
             </nav>
 
-            {/* Right Side Desktop CTA Action */}
-            <div className="hidden sm:flex items-center gap-3">
-              <a
-                href="https://whatsapp.com/channel/0029Vb7L8jxBadmadcRZdK2u"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold bg-[#25D366]/10 text-[#128C7E] hover:bg-[#25D366] hover:text-white border border-[#25D366]/30 transition-all shadow-xs"
-                title="Join Prerana WhatsApp Channel"
+            {/* Right Action Cluster: Quick Search + Support Us + Daily Drops */}
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={() => setIsSearchOpen(true)}
+                className="p-2 rounded-lg text-forest-800 bg-sage-100/80 hover:bg-sage-200 border border-sage-200 transition-colors cursor-pointer"
+                aria-label="Quick search across Prerana resources"
+                title="Search (Ctrl+K)"
               >
-                <MessageCircle className="w-3.5 h-3.5 fill-current" />
-                <span className="hidden xl:inline">WhatsApp Channel</span>
-              </a>
+                <Search className="w-4 h-4" />
+              </button>
 
-              <Button
-                asChild
-                size="sm"
-                className="font-bold text-xs rounded-xl shadow-sm bg-gradient-to-r from-saffron-500 to-golden-500 hover:from-saffron-600 hover:to-golden-600 text-white"
+              <Link
+                href="/#support-mission"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-bold border border-forest-600/50 text-forest-800 bg-white hover:bg-forest-700 hover:text-white hover:border-forest-700 transition-all whitespace-nowrap"
               >
-                <Link href="/magazines">
-                  <BookOpen className="w-3.5 h-3.5" />
-                  <span>Explore Magazines</span>
-                </Link>
-              </Button>
+                <HeartHandshake className="w-3.5 h-3.5" />
+                <span>Support Us</span>
+              </Link>
+
+              <Link
+                href="/daily-learning"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold btn-forest-primary whitespace-nowrap"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-diya-300" />
+                <span>Daily Drops</span>
+              </Link>
+
+              {/* Mobile Menu Button */}
+              <button
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                className="lg:hidden p-2 rounded-xl bg-sage-100 text-forest-900 hover:bg-sage-200 transition-colors z-50 cursor-pointer border border-sage-200"
+                aria-expanded={isMobileMenuOpen}
+                aria-label="Toggle navigation menu"
+              >
+                {isMobileMenuOpen ? (
+                  <X className="w-6 h-6 text-forest-900" />
+                ) : (
+                  <Menu className="w-6 h-6 text-forest-900" />
+                )}
+              </button>
             </div>
-
-            {/* Mobile Menu Toggle Button */}
-            <button
-              onClick={toggleMenu}
-              className="lg:hidden p-2 -mr-2 text-warm-800 hover:bg-warm-100 rounded-xl transition-colors z-50"
-              aria-expanded={isMobileMenuOpen}
-              aria-label="Toggle navigation menu"
-            >
-              {isMobileMenuOpen ? (
-                <X className="w-6 h-6 text-warm-900" />
-              ) : (
-                <Menu className="w-6 h-6 text-warm-900" />
-              )}
-            </button>
           </div>
         </div>
-
-        {/* Gradient Bottom Accent Line */}
-        <div className="h-[2px] w-full bg-gradient-to-r from-saffron-400 via-golden-400 to-saffron-500 opacity-90" />
       </header>
 
-      {/* Mobile Drawer Menu */}
+      {/* Mobile Full-Height Drawer */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -15 }}
+            initial={{ opacity: 0, y: -12 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -15 }}
+            exit={{ opacity: 0, y: -12 }}
             transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-40 lg:hidden bg-gradient-to-b from-white via-cream-50 to-golden-50/80 pt-24 px-6 pb-8 overflow-y-auto flex flex-col justify-between"
+            className="fixed inset-0 z-[65] lg:hidden bg-gradient-to-b from-ivory-50 via-white to-sage-50 pt-24 px-5 pb-8 overflow-y-auto flex flex-col justify-between"
           >
-            <div className="flex flex-col gap-2">
-              <div className="px-3 pb-2 mb-2 border-b border-warm-200/80 text-xs font-bold text-warm-500 uppercase tracking-wider">
-                Explore Prerana
+            <div>
+              <div className="px-2 pb-2 mb-3 border-b border-sage-200 text-xs font-bold text-forest-800 uppercase tracking-wider flex items-center gap-1.5">
+                <Sparkles className="w-4 h-4 text-diya-500" />
+                <span>Explore Prerana</span>
               </div>
-              {NAV_LINKS.map((link, i) => {
-                const isActive =
-                  pathname === link.href ||
-                  (link.href !== '/' && pathname.startsWith(link.href + '/'));
-                
-                return (
-                  <motion.div
-                    custom={i}
-                    variants={navLinksVariants}
-                    initial="hidden"
-                    animate="visible"
-                    exit="hidden"
-                    key={link.label}
-                  >
+
+              <div className="grid grid-cols-2 gap-2.5">
+                {MOBILE_TILES.map((link) => {
+                  const isActive =
+                    pathname === link.href ||
+                    (link.href !== '/' && !link.href.startsWith('/#') && pathname.startsWith(link.href + '/'));
+
+                  return (
                     <Link
+                      key={link.label}
                       href={link.href}
+                      onClick={() => setIsMobileMenuOpen(false)}
                       className={cn(
-                        'flex items-center justify-between py-3.5 px-4 rounded-2xl text-base font-bold transition-all',
+                        'flex items-center justify-between py-3 px-3.5 rounded-xl text-xs sm:text-sm font-bold border transition-all',
                         isActive
-                          ? 'bg-gradient-to-r from-saffron-500 to-golden-500 text-white shadow-md'
-                          : 'text-warm-800 hover:bg-warm-100/70'
+                          ? 'bg-forest-700 text-white border-forest-700 shadow-sm'
+                          : 'bg-white text-forest-900 border-sage-200 hover:border-forest-400 hover:bg-sage-50'
                       )}
                     >
-                      <span>{link.label}</span>
+                      <span className="flex items-center gap-2">
+                        <span className="text-base">{link.emoji}</span>
+                        <span>{link.label}</span>
+                      </span>
                       <ChevronRight
-                        className={cn(
-                          'w-4 h-4',
-                          isActive ? 'text-white' : 'text-warm-400'
-                        )}
+                        className={cn('w-3.5 h-3.5 shrink-0', isActive ? 'text-white' : 'text-forest-500')}
                       />
                     </Link>
-                  </motion.div>
-                );
-              })}
+                  );
+                })}
+              </div>
             </div>
 
-            {/* Mobile Footer CTAs */}
-            <div className="pt-6 border-t border-warm-200 mt-6 space-y-3">
+            <div className="pt-6 border-t border-sage-200 mt-6 space-y-3">
               <a
-                href="https://whatsapp.com/channel/0029Vb7L8jxBadmadcRZdK2u"
+                href={whatsappChannelUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3 px-4 rounded-2xl bg-[#25D366] text-white font-bold text-sm text-center flex items-center justify-center gap-2 shadow-sm"
+                className="w-full py-3.5 px-4 rounded-xl bg-[#1F9E4E] hover:bg-[#198541] text-white font-bold text-sm text-center flex items-center justify-center gap-2 shadow-sm"
               >
                 <MessageCircle className="w-4 h-4 fill-white" />
-                Join Prerana WhatsApp Channel
+                <span>Join WhatsApp Channel</span>
               </a>
               <Link
-                href="/magazines"
-                className="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-saffron-500 to-golden-500 text-white font-bold text-sm text-center flex items-center justify-center gap-2 shadow-warm"
+                href="/daily-learning"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="w-full py-3.5 px-4 rounded-xl btn-forest-primary font-bold text-sm text-center flex items-center justify-center gap-2"
               >
                 <BookOpen className="w-4 h-4" />
-                Read Latest Magazine Editions
+                <span>Explore Daily Wisdom &amp; Stories</span>
               </Link>
-              <div className="text-center text-[11px] text-warm-500 font-medium">
-                Prerana Shiksha Foundation • Khammam, Telangana
-              </div>
             </div>
           </motion.div>
         )}
       </AnimatePresence>
+
+      <QuickSearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
     </>
   );
 }

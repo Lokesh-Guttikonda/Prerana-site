@@ -36,7 +36,7 @@ const ADMIN_NAV = [
   { label: "Leads & Messages", href: "/admin/leads", icon: Inbox, badgeKey: "leads" },
   { label: "Magazines Manager", href: "/admin/magazines", icon: BookOpen },
   { label: "E-Books & Downloads", href: "/admin/books", icon: BookMarked },
-  { label: "Daily Activities", href: "/admin/daily-activities", icon: CalendarDays },
+  { label: "Daily Updates Studio", href: "/admin/daily-activities", icon: CalendarDays },
   { label: "Activities & Workshops", href: "/admin/activities", icon: Sparkles },
   { label: "Blog Articles", href: "/admin/blogs", icon: FileText },
   { label: "Staff & Permissions", href: "/admin/staff", icon: Shield },
@@ -177,8 +177,8 @@ export function AdminLayoutClient({ children }: Props) {
           </Link>
 
           <div className="p-3 rounded-2xl bg-warm-950/70 border border-warm-800 text-xs flex items-center gap-3">
-            <div className="relative w-8 h-8 rounded-full overflow-hidden border border-golden-400 shrink-0">
-              <Image src="/images/editor-nareshkumar.jpeg" alt="Admin" fill className="object-cover" />
+            <div className="relative w-8 h-8 rounded-full overflow-hidden border border-golden-400 shrink-0 bg-[#F8F5EF]">
+              <Image src="/images/editor-nareshkumar-portrait.jpg" alt="Admin" fill sizes="32px" className="object-cover object-top" />
             </div>
             <div className="overflow-hidden">
               <span className="font-bold text-white block truncate">G. Nareshkumar</span>

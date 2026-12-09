@@ -46,7 +46,15 @@ export interface Activity {
   id: string;
   slug: string;
   title: string;
-  category: "Creative Arts" | "Workshops" | "Rural Reading Rooms" | "Competitions" | "Eco & Nature" | "Community & Culture";
+  category:
+    | "Handwriting"
+    | "Women Empowerment"
+    | "Creative Arts"
+    | "Workshops"
+    | "Rural Reading Rooms"
+    | "Competitions"
+    | "Eco & Nature"
+    | "Community & Culture";
   date: string;
   location: string;
   image: string;
@@ -358,15 +366,53 @@ export const BOOKS: Book[] = [
 
 export const ACTIVITIES: Activity[] = [
   {
+    id: "act-handwriting",
+    slug: "prerana-handwriting-excellence-workshops",
+    title: "Prerana Handwriting & Neat Writing School Program",
+    category: "Handwriting",
+    date: "Ongoing Across Schools",
+    location: "Government & Private Schools, Telangana",
+    image: "/images/program-handwriting.jpg",
+    description:
+      "A joyful signature skill-building workshop series for students aged 7+ across both government and private schools! Children master comfortable pen grip, letter slant, clean word spacing, and confident bilingual cursive & print writing in English and Telugu.",
+    attendeesCount: 850,
+    highlights: [
+      "Friendly 5-Step Posture & Finger-Grip technique with zero hand fatigue",
+      "Engaging rhythm drills for neat spacing, even letter heights & crisp curves",
+      "Dedicated English Cursive + Telugu Script practice sheets for Class 2 to 10",
+      "Free Prerana Handwriting Practice Kits & Star Certificates for young writers",
+    ],
+    status: "Ongoing",
+  },
+  {
+    id: "act-women-empowerment",
+    slug: "prerana-women-empowerment-and-mothers-circle",
+    title: "Women Empowerment: Mothers, Mentors & Changemakers Circle",
+    category: "Women Empowerment",
+    date: "Ongoing Initiative",
+    location: "Khammam & Surrounding Villages",
+    image: "/images/women-empowerment.jpg",
+    description:
+      "Led by Director Mrs. Parijatha Venkata Narendra, Prerana empowers mothers, women educators, and rural adolescent girls through community leadership training, digital literacy, home-teaching confidence, and entrepreneurship workshops.",
+    attendeesCount: 480,
+    highlights: [
+      "Training local women as Community Reading Room & Storytelling Leaders",
+      "Parenting & 'Mother as First Guru' workshops for early childhood learning",
+      "Digital literacy, financial awareness, and vocational skill circles for mothers",
+      "Mentoring girl students in confidence, leadership, and STEM curiosity",
+    ],
+    status: "Ongoing",
+  },
+  {
     id: "act-1",
     slug: "eco-friendly-vinayaka-clay-workshop",
     title: "Eco-Friendly Clay Vinayaka Making Workshop",
     category: "Eco & Nature",
     date: "September 2026",
     location: "Gandhi Chowk & Community Centers, Khammam",
-    image: "/images/act-clay-ganesha.jpg",
+    image: "/images/act-clay-workshop-formal.jpg",
     description:
-      "Over 350 rural school children learned the traditional art of sculpting Ganesha idols using pure natural river clay and vegetable seed inserts instead of harmful plaster of Paris or chemical paints.",
+      "Over 350 school children learned the traditional art of sculpting Ganesha idols using pure natural river clay and vegetable seed inserts instead of harmful plaster of Paris or chemical paints.",
     attendeesCount: 350,
     highlights: [
       "100% natural clay sculpting techniques taught by local artisans",
@@ -382,8 +428,8 @@ export const ACTIVITIES: Activity[] = [
     title: "Rural Reading Rooms (RRR) Knowledge Hub Launch",
     category: "Rural Reading Rooms",
     date: "August 2026",
-    location: "Khammam Rural District",
-    image: "/images/act-reading-room.jpg",
+    location: "Khammam District",
+    image: "/images/act-reading-room-formal.jpg",
     description:
       "Inauguration of community-based child-friendly libraries equipped with Prerana Digital Magazines, 500+ storybooks, tablet readers, and comfortable reading mats.",
     attendeesCount: 500,
@@ -402,12 +448,12 @@ export const ACTIVITIES: Activity[] = [
     category: "Competitions",
     date: "July 2026",
     location: "Town Hall Auditorium, Khammam",
-    image: "/images/act-story-contest.jpg",
+    image: "/images/act-story-contest-formal.jpg",
     description:
       "A creative festival celebrating young voices where students submitted original stories, poems, and drawings. Top entries were featured directly in Prerana Magazine Issue 8.",
     attendeesCount: 420,
     highlights: [
-      "Over 400 entries across 15 government and rural schools",
+      "Over 400 entries across government and private schools",
       "Panel of senior educators and authors evaluating children's original writings",
       "Publication opportunity for winning articles in Prerana Digital Magazine",
       "Trophy and certificate ceremony with Foundation Directors",
@@ -420,8 +466,8 @@ export const ACTIVITIES: Activity[] = [
     title: "Little Einstein Science & Curiosity Camp",
     category: "Workshops",
     date: "October 2026 (Upcoming)",
-    location: "Zilla Parishad High Schools, Khammam",
-    image: "/images/book-stem-wonders.jpg",
+    location: "Partner Schools, Khammam",
+    image: "/images/hero-students-wonder.jpg",
     description:
       "An interactive upcoming mobile lab workshop designed to make physics, astronomy, and biology engaging through hands-on toy-making and optical illusions.",
     attendeesCount: 600,
@@ -440,7 +486,7 @@ export const ACTIVITIES: Activity[] = [
     category: "Community & Culture",
     date: "June 2026",
     location: "Gandhi Nagar Community Center, Khammam",
-    image: "/images/foundation-signboard.jpeg",
+    image: "/images/act-akshara-abhyas.jpg",
     description:
       "A sacred foundational initiation into the world of learning, reading, and literacy for early childhood learners. Guided by Mrs. Parijatha and G. Nareshkumar, children received custom slate kits, multilingual picture books, and alphabet charts to launch their reading journeys with joy.",
     attendeesCount: 320,
@@ -459,7 +505,7 @@ export const ACTIVITIES: Activity[] = [
     category: "Community & Culture",
     date: "August 2026",
     location: "Sneha Sandhya Vrudhashramam, Khammam",
-    image: "/images/act-clay-ganesha.jpg",
+    image: "/images/act-clay-workshop-formal.jpg",
     description:
       "A touching intergenerational bonding initiative where children, youth, and foundation volunteers visited an old age home to celebrate Rakshabandhan with beloved senior citizens lovingly honored as 'Big Babies'. Children tied handmade rakhis, shared sweets, and listened to timeless folklore.",
     attendeesCount: 180,
@@ -480,10 +526,10 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: "Director & Founder",
     title: "Visionary & Community Education Leader",
     bio: "Passionate educationist and social entrepreneur dedicated to bridging literacy divides in underprivileged areas. She oversees curriculum design, community mobilization, and the Rural Reading Rooms mission.",
-    image: "/images/founder-parijatha.jpeg",
+    image: "/images/founder-parijatha-portrait.jpg",
     quote: "Every child has a boundless universe inside their mind. All they need is the gentle spark of a good book and an encouraging word.",
     social: {
-      email: "hello@preranamagazine.com",
+      email: "hello@preranashikshafoundation.com",
     },
   },
   {
@@ -492,7 +538,7 @@ export const TEAM_MEMBERS: TeamMember[] = [
     role: "Director & Editor-in-Chief",
     title: "Educator & Children's Storyteller",
     bio: "Veteran educator, author, and children's content creator. Nareshkumar leads the editorial team of Prerana Digital Magazine, curating stories, moral values, scientific wonders, and joyful learning activities for young minds.",
-    image: "/images/editor-nareshkumar.jpeg",
+    image: "/images/editor-nareshkumar-portrait.jpg",
     quote: "Stories are not just for putting children to sleep; they are for waking up their imagination and building their character.",
     social: {
       email: "nareshmore2008@gmail.com",

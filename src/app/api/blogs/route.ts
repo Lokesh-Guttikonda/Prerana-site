@@ -31,11 +31,11 @@ export async function POST(request: Request) {
       author: body.author || {
         name: "G. Nareshkumar",
         role: "Director & Editor-in-Chief",
-        image: "/images/editor-nareshkumar.jpeg",
+        image: "/images/editor-nareshkumar-portrait.jpg",
       },
       publishedAt: body.publishedAt || new Date().toISOString().slice(0, 10),
       readTime: body.readTime || "5 min read",
-      coverImage: body.coverImage || "/images/act-reading-room.jpg",
+      coverImage: body.coverImage || "/images/act-reading-room-formal.jpg",
       tags: body.tags || ["Prerana Education"],
       status: body.status || "published",
     };

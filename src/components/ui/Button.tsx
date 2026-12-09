@@ -4,21 +4,21 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron-400 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 cursor-pointer",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl text-sm font-semibold ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-600 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 cursor-pointer",
   {
     variants: {
       variant: {
         default:
-          "bg-gradient-to-r from-saffron-500 to-saffron-600 text-white shadow-warm hover:from-saffron-600 hover:to-saffron-700 hover:shadow-warm-lg active:scale-[0.98]",
+          "bg-gradient-to-r from-forest-700 to-forest-800 text-white shadow-sm hover:from-forest-600 hover:to-forest-700 hover:shadow-md active:scale-[0.98]",
         secondary:
-          "bg-gradient-to-r from-golden-400 to-golden-500 text-golden-900 shadow-golden hover:from-golden-500 hover:to-golden-600 active:scale-[0.98]",
+          "bg-gradient-to-r from-diya-500 to-diya-600 text-white shadow-sm hover:from-diya-400 hover:to-diya-500 active:scale-[0.98]",
         outline:
-          "border-2 border-saffron-300 bg-transparent text-saffron-700 hover:bg-saffron-50 hover:border-saffron-400 active:scale-[0.98]",
+          "border border-forest-600/45 bg-white/90 text-forest-800 hover:bg-forest-700 hover:text-white hover:border-forest-700 active:scale-[0.98]",
         ghost:
-          "text-warm-700 hover:bg-saffron-50 hover:text-saffron-700",
-        link: "text-saffron-600 underline-offset-4 hover:underline hover:text-saffron-700",
+          "text-forest-800 hover:bg-sage-100 hover:text-forest-900",
+        link: "text-forest-700 underline-offset-4 hover:underline hover:text-forest-900",
         destructive:
-          "bg-red-500 text-white hover:bg-red-600 active:scale-[0.98]",
+          "bg-red-600 text-white hover:bg-red-700 active:scale-[0.98]",
       },
       size: {
         default: "h-11 px-6 py-2.5",

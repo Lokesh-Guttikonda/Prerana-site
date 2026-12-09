@@ -3,6 +3,8 @@ import { BlogListClient } from "@/components/blog/BlogListClient";
 import { INITIAL_BLOGS } from "@/data/blogs";
 import { getDb } from "@/lib/db";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Educational Blog & Insights | Rural Literacy & Hands-on STEM",
   description:

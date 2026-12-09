@@ -2,7 +2,14 @@ export const dynamic = 'force-dynamic';
 
 import { NextResponse } from "next/server";
 import { getDb, saveDb } from "@/lib/db";
-import { DailyActivityItem } from "@/data";
+import { DailyActivityItem, DailyActivityType } from "@/data";
+
+const VALID_TYPES: DailyActivityType[] = [
+  "word_of_the_day",
+  "moral_story",
+  "amazing_fact",
+  "bhagavad_gita",
+];
 
 export async function GET() {
   try {
@@ -16,26 +23,63 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    if (!body.type || (body.type !== "word_of_the_day" && body.type !== "bhagavad_gita")) {
-      return NextResponse.json({ success: false, error: "Valid type (word_of_the_day or bhagavad_gita) is required" }, { status: 400 });
+    if (!body.type || !VALID_TYPES.includes(body.type)) {
+      return NextResponse.json(
+        { success: false, error: "Valid type (word_of_the_day, moral_story, amazing_fact, or bhagavad_gita) is required" },
+        { status: 400 }
+      );
     }
 
     const db = getDb();
     const existing = db.dailyActivities || [];
+
+    const storyImgs: string[] = Array.isArray(body.storyImages)
+      ? body.storyImages.filter(Boolean)
+      : body.cardImage
+      ? [body.cardImage]
+      : [];
 
     const newItem: DailyActivityItem = {
       id: body.id || `daily-${Date.now()}`,
       type: body.type,
       date: body.date || new Date().toISOString().split("T")[0],
       active: body.active !== undefined ? Boolean(body.active) : true,
+      cardImage:
+        body.cardImage ||
+        storyImgs[0] ||
+        (body.type === "word_of_the_day"
+          ? "/images/daily/word-bravery.jpg"
+          : body.type === "moral_story"
+          ? "/images/daily/story-wooden-chessboard.jpg"
+          : body.type === "amazing_fact"
+          ? "/images/daily/fact-asiatic-lions.jpg"
+          : undefined),
+
+      // Word of Wisdom fields
       word: body.word,
       phonetic: body.phonetic,
       meaning: body.meaning,
+      wordBreakdown: body.wordBreakdown,
       usageHome: body.usageHome,
       usageWork: body.usageWork,
       simpleSentence: body.simpleSentence,
       callToAction: body.callToAction,
-      cardImage: body.cardImage || (body.type === "word_of_the_day" ? "/images/daily/word-empathy.jpg" : undefined),
+
+      // Moral Story fields (1 or 2 pictures!)
+      storyTitle: body.storyTitle,
+      storyCategory: body.storyCategory,
+      storyText: body.storyText,
+      moral: body.moral,
+      storyImages: storyImgs,
+
+      // Amazing Fact fields
+      factTitle: body.factTitle,
+      indiaFactTitle: body.indiaFactTitle,
+      indiaFactText: body.indiaFactText,
+      worldFactTitle: body.worldFactTitle,
+      worldFactText: body.worldFactText,
+
+      // Gita fields
       chapterVerse: body.chapterVerse,
       sanskrit: body.sanskrit,
       transliteration: body.transliteration,
@@ -44,7 +88,6 @@ export async function POST(request: Request) {
       practicalLesson: body.practicalLesson,
     };
 
-    // If active, mark other items of same type as inactive if desired, or keep as active
     let updated = existing;
     if (newItem.active) {
       updated = updated.map((item) =>
@@ -74,11 +117,14 @@ export async function PUT(request: Request) {
     }
     const itemType = targetItem.type;
 
-    let updated = (db.dailyActivities || []).map((item) => {
+    const updated = (db.dailyActivities || []).map((item) => {
       if (item.id === body.id) {
-        return { ...item, ...body };
+        const merged = { ...item, ...body };
+        if (Array.isArray(body.storyImages) && body.storyImages.length > 0 && !body.cardImage) {
+          merged.cardImage = body.storyImages[0];
+        }
+        return merged;
       }
-      // If the target item is set active, deactivate others of same type
       if (body.active === true && item.type === itemType && item.id !== body.id) {
         return { ...item, active: false };
       }

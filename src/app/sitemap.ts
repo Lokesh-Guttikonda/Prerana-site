@@ -4,7 +4,7 @@ import { INITIAL_BLOGS } from "@/data/blogs";
 import { getDb } from "@/lib/db";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = "https://www.preranamagazine.com";
+  const baseUrl = "https://www.preranashikshafoundation.com";
 
   let magazines = MAGAZINES;
   let books = BOOKS;

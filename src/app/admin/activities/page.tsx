@@ -94,7 +94,7 @@ export default function AdminActivitiesPage() {
   const [description, setDescription] = useState("");
   const [attendeesCount, setAttendeesCount] = useState(250);
   const [status, setStatus] = useState<Activity["status"]>("Upcoming");
-  const [image, setImage] = useState("/images/act-clay-ganesha.jpg");
+  const [image, setImage] = useState("/images/act-clay-workshop-formal.jpg");
   const [highlightsText, setHighlightsText] = useState("Community participation, Hands-on learning session");
   const [isUploading, setIsUploading] = useState(false);
 
@@ -130,7 +130,7 @@ export default function AdminActivitiesPage() {
     setDescription("");
     setAttendeesCount(250);
     setStatus("Upcoming");
-    setImage("/images/act-clay-ganesha.jpg");
+    setImage("/images/act-clay-workshop-formal.jpg");
     setHighlightsText("Community participation, Hands-on learning session");
     setIsModalOpen(true);
   };
@@ -358,6 +358,8 @@ export default function AdminActivitiesPage() {
                     onChange={(e) => setCategory(e.target.value as any)}
                     className="w-full px-3.5 py-2.5 rounded-xl border border-warm-200 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-400"
                   >
+                    <option value="Handwriting">Prerana Handwriting</option>
+                    <option value="Women Empowerment">Women Empowerment</option>
                     <option value="Workshops">Workshops</option>
                     <option value="Rural Reading Rooms">Rural Reading Rooms</option>
                     <option value="Eco & Nature">Eco & Nature</option>
@@ -422,10 +424,15 @@ export default function AdminActivitiesPage() {
                     onChange={(e) => setImage(e.target.value)}
                     className="w-full px-3.5 py-2 rounded-xl border border-warm-200 text-xs focus:outline-none focus:ring-2 focus:ring-saffron-400"
                   >
-                    <option value="/images/act-clay-ganesha.jpg">Eco Vinayaka Workshop</option>
-                    <option value="/images/act-reading-room.jpg">Rural Reading Rooms Launch</option>
-                    <option value="/images/act-story-contest.jpg">Young Storytellers & Art</option>
-                    {image.startsWith("/uploads/") && (
+                    <option value="/images/program-handwriting.jpg">Prerana Handwriting Program</option>
+                    <option value="/images/women-empowerment.jpg">Women Empowerment Circle</option>
+                    <option value="/images/act-clay-workshop-formal.jpg">Eco Vinayaka Workshop (Formal)</option>
+                    <option value="/images/act-reading-room-formal.jpg">Rural Reading Rooms (Formal)</option>
+                    <option value="/images/act-story-contest-formal.jpg">Young Storytellers & Art (Formal)</option>
+                    <option value="/images/act-akshara-abhyas.jpg">Akshara Abhyas Literacy Classroom</option>
+                    <option value="/images/hero-students-wonder.jpg">Reading & STEM Wonder Session</option>
+                    <option value="/images/act-gita-outdoors.jpg">Outdoor Gita & Values Circle</option>
+                    {(image.startsWith("/uploads/") || image.startsWith("/api/uploads/")) && (
                       <option value={image}>Uploaded: {image.split("/").pop()}</option>
                     )}
                   </select>

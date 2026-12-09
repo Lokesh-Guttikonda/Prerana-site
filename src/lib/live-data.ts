@@ -223,6 +223,7 @@ export function useLiveSettings(fallback: typeof SITE_CONFIG = SITE_CONFIG) {
               legal: { ...prev.legal, ...(parsed.legal || (parsed.cin ? { cin: parsed.cin, darpanId: parsed.darpanId } : {})) },
               address: { ...prev.address, ...(parsed.address || (parsed.street ? { street: parsed.street, city: parsed.city, state: parsed.state, zip: parsed.zip } : {})) },
               social: { ...prev.social, ...(parsed.social || (parsed.whatsappChannel || parsed.instagram ? { instagram: parsed.instagram || prev.social.instagram, whatsappChannel: parsed.whatsappChannel || prev.social.whatsappChannel } : {})) },
+              funding: { ...prev.funding, ...(parsed.funding || {}) },
             }));
           }
         }
@@ -239,6 +240,7 @@ export function useLiveSettings(fallback: typeof SITE_CONFIG = SITE_CONFIG) {
               legal: { ...fallback.legal, ...(prev?.legal || {}), ...(data.settings.legal || {}) },
               address: { ...fallback.address, ...(prev?.address || {}), ...(data.settings.address || {}) },
               social: { ...fallback.social, ...(prev?.social || {}), ...(data.settings.social || {}) },
+              funding: { ...fallback.funding, ...(prev?.funding || {}), ...(data.settings.funding || {}) },
             }));
             try {
               localStorage.setItem(STORAGE_KEYS.settings, JSON.stringify(data.settings));

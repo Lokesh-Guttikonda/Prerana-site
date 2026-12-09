@@ -28,7 +28,7 @@ export async function POST(request: Request) {
       category: body.category || "Workshops",
       date: body.date || "November 2026",
       location: body.location,
-      image: body.image || "/images/act-clay-ganesha.jpg",
+      image: body.image || "/images/act-clay-workshop-formal.jpg",
       description: body.description || "",
       attendeesCount: body.attendeesCount !== undefined ? Number(body.attendeesCount) : 200,
       status: body.status || "Upcoming",

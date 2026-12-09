@@ -1,15 +1,17 @@
 import { Metadata } from "next";
 import { DailyLearningClient } from "@/components/daily/DailyLearningClient";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
-  title: "Daily Learning: Word of the Day & Bhagavad Gita Slokhas | Prerana",
+  title: "Daily Learning Fun: Word of Wisdom, Moral Stories, Facts & Gita | Prerana",
   description:
-    "Explore Prerana's daily activities for children and youth: Word of the Day with pronunciation, meaning, and day-to-day usage, plus daily Bhagavad Gita slokhas with moral lessons.",
+    "Explore Prerana's daily activities for students 7+ and parents: illustrated Word of Wisdom flashcards, Panchatantra Moral Picture Stories, Amazing India & World Facts, and daily Bhagavad Gita slokhas.",
   openGraph: {
-    title: "Daily Learning: Word of the Day & Bhagavad Gita | Prerana Digital Magazine",
+    title: "Daily Learning Fun | Prerana Digital Children's Magazine",
     description:
-      "Empowering young minds through daily vocabulary building, cultural awareness, and values from the Bhagavad Gita.",
-    url: "https://www.preranamagazine.com/daily-learning",
+      "Daily Word of Wisdom, Moral Picture Stories, Amazing Kids Facts, and Bhagavad Gita Wisdom.",
+    url: "https://www.preranashikshafoundation.com/daily-learning",
   },
 };
 

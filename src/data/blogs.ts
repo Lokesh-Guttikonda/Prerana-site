@@ -27,11 +27,11 @@ export const INITIAL_BLOGS: BlogPost[] = [
     author: {
       name: "G. Nareshkumar",
       role: "Director & Editor-in-Chief",
-      image: "/images/editor-nareshkumar.jpeg",
+      image: "/images/editor-nareshkumar-portrait.jpg",
     },
     publishedAt: "2026-08-28",
     readTime: "6 min read",
-    coverImage: "/images/act-reading-room.jpg",
+    coverImage: "/images/act-reading-room-formal.jpg",
     tags: ["Rural Education", "Reading Rooms", "Telangana Literacy", "Community"],
     status: "published",
     content: `
@@ -68,11 +68,11 @@ We invite village sarpanches, headmasters, and CSR partners to collaborate with 
     author: {
       name: "Mrs. Parijatha Venkata Narendra",
       role: "Director & Founder",
-      image: "/images/founder-parijatha.jpeg",
+      image: "/images/founder-parijatha-portrait.jpg",
     },
     publishedAt: "2026-08-25",
     readTime: "5 min read",
-    coverImage: "/images/book-math-fln.jpg",
+    coverImage: "/images/act-akshara-abhyas.jpg",
     tags: ["FLN", "Bilingual Education", "Telugu", "Early Childhood"],
     status: "published",
     content: `
@@ -101,11 +101,11 @@ Primary teachers report that children who read bilingual storybooks show 60% les
     author: {
       name: "G. Nareshkumar",
       role: "Editor-in-Chief",
-      image: "/images/editor-nareshkumar.jpeg",
+      image: "/images/editor-nareshkumar-portrait.jpg",
     },
     publishedAt: "2026-08-20",
     readTime: "7 min read",
-    coverImage: "/images/book-stem-wonders.jpg",
+    coverImage: "/images/hero-students-wonder.jpg",
     tags: ["STEM", "Kids Science", "Experiments", "Creative Learning"],
     status: "published",
     content: `
@@ -147,11 +147,11 @@ In every monthly edition of Prerana Magazine, we dedicate a special section to *
     author: {
       name: "Mrs. Parijatha Venkata Narendra",
       role: "Director & Founder",
-      image: "/images/founder-parijatha.jpeg",
+      image: "/images/founder-parijatha-portrait.jpg",
     },
     publishedAt: "2026-08-15",
     readTime: "5 min read",
-    coverImage: "/images/book-folk-tales.jpg",
+    coverImage: "/images/act-gita-outdoors.jpg",
     tags: ["Moral Values", "Folk Tales", "Character Building", "Indian Culture"],
     status: "published",
     content: `
@@ -179,7 +179,7 @@ Through our free downloadable books like *Golden Tales of Telangana*, we preserv
     author: {
       name: "G. Nareshkumar",
       role: "Editor-in-Chief",
-      image: "/images/editor-nareshkumar.jpeg",
+      image: "/images/editor-nareshkumar-portrait.jpg",
     },
     publishedAt: "2026-08-10",
     readTime: "4 min read",
@@ -210,11 +210,11 @@ Children in over 30 partner schools now recognize Chatur instantly, eagerly look
     author: {
       name: "G. Nareshkumar",
       role: "Director & Editor-in-Chief",
-      image: "/images/editor-nareshkumar.jpeg",
+      image: "/images/editor-nareshkumar-portrait.jpg",
     },
     publishedAt: "2026-08-05",
     readTime: "5 min read",
-    coverImage: "/images/act-clay-ganesha.jpg",
+    coverImage: "/images/act-clay-workshop-formal.jpg",
     tags: ["Eco Workshop", "Clay Ganesha", "Environment", "Student Activities"],
     status: "published",
     content: `
@@ -239,11 +239,11 @@ Over **320 primary and high school students** took home their handcrafted idols,
     author: {
       name: "Mrs. Parijatha Venkata Narendra",
       role: "Director & Founder",
-      image: "/images/founder-parijatha.jpeg",
+      image: "/images/founder-parijatha-portrait.jpg",
     },
     publishedAt: "2026-07-28",
     readTime: "6 min read",
-    coverImage: "/images/act-story-contest.jpg",
+    coverImage: "/images/act-story-contest-formal.jpg",
     tags: ["Young Creators", "Creative Writing", "Art Competition", "Literacy"],
     status: "published",
     content: `
@@ -269,11 +269,11 @@ We believe that seeing their own name printed in an official digital publication
     author: {
       name: "G. Nareshkumar",
       role: "Editor-in-Chief",
-      image: "/images/editor-nareshkumar.jpeg",
+      image: "/images/editor-nareshkumar-portrait.jpg",
     },
     publishedAt: "2026-07-15",
     readTime: "6 min read",
-    coverImage: "/images/book-rhymes-poetry.jpg",
+    coverImage: "/images/program-handwriting.jpg",
     tags: ["Parenting", "Reading Habit", "Child Development", "Education Tips"],
     status: "published",
     content: `

@@ -2,40 +2,45 @@
 
 import { useEffect, useState, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { BookOpen, Users, Sparkles, Download } from 'lucide-react';
-import { cn } from '@/lib/utils';
+import { BookOpen, Users, Sparkles, Sun } from 'lucide-react';
+import { MAGAZINES, ACTIVITIES, INITIAL_DAILY_ACTIVITIES } from '@/data';
+import { useLiveMagazines, useLiveActivities, useLiveDailyActivities } from '@/lib/live-data';
 
 interface StatProps {
   end: number;
-  label: string;
+  title: string;
+  subtitle: string;
   suffix?: string;
   icon: React.ElementType;
   delay?: number;
 }
 
-function StatItem({ end, label, suffix = "+", icon: Icon, delay = 0 }: StatProps) {
-  const [count, setCount] = useState(0);
+function StatCard({ end, title, subtitle, suffix = '+', icon: Icon, delay = 0 }: StatProps) {
+  const [count, setCount] = useState(end);
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
+  const isInView = useInView(ref, { once: true, margin: '-20px' });
+  const animatedRef = useRef(false);
 
   useEffect(() => {
-    if (!isInView) return;
+    setCount(end);
+  }, [end]);
 
-    let start = 0;
-    const duration = 2000; // 2 seconds
-    const frameDuration = 1000 / 60; // 60fps
-    const totalFrames = Math.round(duration / frameDuration);
+  useEffect(() => {
+    if (!isInView || animatedRef.current || end <= 0) return;
+    animatedRef.current = true;
+
+    const startVal = Math.max(0, Math.floor(end * 0.72));
+    const duration = 550;
+    const frameDuration = 1000 / 60;
+    const totalFrames = Math.max(1, Math.round(duration / frameDuration));
     let frame = 0;
 
     const timer = setInterval(() => {
       frame++;
-      const progress = frame / totalFrames;
-      // easeOutExpo
-      const currentCount = Math.round(end * (progress === 1 ? 1 : 1 - Math.pow(2, -10 * progress)));
-      
-      setCount(currentCount);
-
-      if (frame === totalFrames) {
+      const progress = Math.min(1, frame / totalFrames);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setCount(Math.round(startVal + (end - startVal) * eased));
+      if (frame >= totalFrames) {
         clearInterval(timer);
         setCount(end);
       }
@@ -47,76 +52,79 @@ function StatItem({ end, label, suffix = "+", icon: Icon, delay = 0 }: StatProps
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 20 }}
-      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-      transition={{ duration: 0.5, delay }}
-      className="flex flex-col items-center text-center p-4 rounded-xl bg-white/10 backdrop-blur-sm border border-white/20 shadow-xl"
+      initial={{ opacity: 0, y: 14 }}
+      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+      transition={{ duration: 0.4, delay }}
+      className="bg-white rounded-2xl p-5 sm:p-6 border border-forest-600/12 shadow-[0_8px_24px_-6px_rgba(15,38,26,0.08)] hover:shadow-[0_14px_30px_-8px_rgba(21,83,46,0.16)] transition-all flex items-center gap-4 group"
     >
-      <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mb-4 text-white">
-        <Icon className="w-6 h-6" />
+      <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-forest-700 group-hover:bg-forest-600 text-white flex items-center justify-center shrink-0 shadow-xs transition-colors">
+        <Icon className="w-6 h-6 text-white" />
       </div>
-      <div className="text-4xl md:text-5xl font-bold text-white mb-2 font-heading">
-        {count}{suffix}
-      </div>
-      <div className="text-sm md:text-base text-white/90 font-medium tracking-wide">
-        {label}
+
+      <div className="min-w-0">
+        <div className="text-2xl sm:text-3xl font-bold font-heading text-forest-950 leading-none tabular-nums">
+          {count.toLocaleString()}{suffix}
+        </div>
+        <div className="text-sm font-bold text-forest-900 mt-1 leading-snug">
+          {title}
+        </div>
+        <div className="text-xs text-warm-500 font-medium mt-0.5 leading-snug">
+          {subtitle}
+        </div>
       </div>
     </motion.div>
   );
 }
 
 export function StatsCounter() {
+  const magazines = useLiveMagazines(MAGAZINES);
+  const activities = useLiveActivities(ACTIVITIES);
+  const daily = useLiveDailyActivities(INITIAL_DAILY_ACTIVITIES);
+
+  const highestIssue = magazines.reduce((max, m) => Math.max(max, m.issueNumber || 0), 0);
+
   const stats = [
     {
-      end: 9,
-      label: 'Magazine Issues Published',
-      icon: BookOpen,
-      delay: 0.1
-    },
-    {
       end: 5000,
-      label: 'Young Readers Reached',
+      title: 'Young Readers',
+      subtitle: 'Across 150+ schools & homes',
       icon: Users,
-      delay: 0.2
+      delay: 0.04,
     },
     {
-      end: 6,
-      label: 'Activities Conducted',
+      end: Math.max(highestIssue, magazines.length),
+      title: 'Magazine Editions',
+      subtitle: 'Monthly bilingual publications',
+      icon: BookOpen,
+      delay: 0.08,
+    },
+    {
+      end: activities.length,
+      title: 'Field Programs',
+      subtitle: 'Handwriting, Akshara & Camps',
       icon: Sparkles,
-      delay: 0.3
+      delay: 0.12,
     },
     {
-      end: 5,
-      label: 'E-Books Available',
-      icon: Download,
-      delay: 0.4
-    }
+      end: daily.length,
+      title: 'Daily Learning Cards',
+      subtitle: 'Words, Moral Stories & Facts',
+      icon: Sun,
+      delay: 0.16,
+    },
   ];
 
   return (
-    <section className="py-16 md:py-20 relative overflow-hidden bg-gradient-to-r from-saffron-500 via-saffron-600 to-golden-500">
-      {/* Decorative background pattern (tiger stripes abstract) */}
-      <div 
-        className="absolute inset-0 opacity-5 pointer-events-none mix-blend-overlay"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c13.866 0 25.366 11.2 26 25 2.2-22.4 20.8-40 43-40 11.046 0 20 8.954 20 20v20c-11.046 0-20-8.954-20-20 0-13.866-11.2-25.366-25-26C52.8 19.8 35.2 38.4 35.2 60.6c0 11.046-8.954 20-20 20H0v-20c11.046 0 20-8.954 20-20 0-13.866-11.2-25.366-25-26z' fill='%23000000' fill-opacity='1' fill-rule='evenodd'/%3E%3C/svg%3E")`,
-          backgroundSize: '40px 40px'
-        }}
-      />
-      
+    <section className="py-10 md:py-12 bg-sage-200/80 border-y border-sage-300/75 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
-          {stats.map((stat, index) => (
-            <StatItem 
-              key={index}
-              end={stat.end}
-              label={stat.label}
-              icon={stat.icon}
-              delay={stat.delay}
-            />
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
+          {stats.map((s) => (
+            <StatCard key={s.title} {...s} />
           ))}
         </div>
       </div>
     </section>
   );
 }
+
+export default StatsCounter;

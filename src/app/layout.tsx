@@ -1,66 +1,66 @@
 import type { Metadata } from "next";
-import { Nunito, Poppins } from "next/font/google";
+import { Plus_Jakarta_Sans, Fraunces } from "next/font/google";
 import "./globals.css";
 
-const nunito = Nunito({
-  variable: "--font-nunito",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
-  display: "swap",
-});
-
-const poppins = Poppins({
-  variable: "--font-poppins",
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
   title: {
-    default: "Prerana Digital Children's Magazine | Inspire • Explore • Empower",
-    template: "%s | Prerana Magazine",
+    default: "Prerana Shiksha Foundation & Digital Children's Magazine | Lighting Young Minds",
+    template: "%s | Prerana Shiksha Foundation",
   },
   description:
-    "Prerana Digital Children's Magazine — a creative initiative by Prerana Shiksha Foundation to inspire young minds through stories, knowledge, and imagination. Download free magazines, e-books, and discover exciting activities for children.",
+    "Empowering children (7+ years), parents, and teachers across Government and Private schools through Daily Words of Wisdom, Moral Picture Stories, Amazing Facts, Prerana Handwriting workshops, Women Empowerment, and free magazines.",
   keywords: [
-    "Prerana Magazine",
-    "children's magazine",
-    "digital magazine",
-    "education",
     "Prerana Shiksha Foundation",
-    "kids education",
-    "e-books for children",
+    "Prerana Digital Magazine",
+    "Word of Wisdom kids",
+    "Moral picture stories",
+    "Amazing facts for children",
+    "Prerana Handwriting",
+    "Prerana Akshara Abhyas",
+    "Women Empowerment",
     "Khammam",
     "Telangana",
-    "Inspire Explore Empower",
   ],
   authors: [{ name: "Prerana Shiksha Foundation" }],
   creator: "Prerana Shiksha Foundation",
   publisher: "Prerana Shiksha Foundation",
-  metadataBase: new URL("https://www.preranamagazine.com"),
+  metadataBase: new URL("https://www.preranashikshafoundation.com"),
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://www.preranamagazine.com",
+    url: "https://www.preranashikshafoundation.com",
     siteName: "Prerana Digital Children's Magazine",
-    title: "Prerana Digital Children's Magazine | Inspire • Explore • Empower",
+    title: "Prerana Shiksha Foundation | Lighting Young Minds",
     description:
-      "A creative initiative by Prerana Shiksha Foundation to inspire young minds through stories, knowledge, and imagination.",
+      "Daily Words of Wisdom, Moral Picture Stories, Amazing Kids Facts, Handwriting Workshops, Women Empowerment, and free digital magazines for curious students 7+.",
     images: [
       {
-        url: "/images/prerana-logo.jpeg",
-        width: 1200,
-        height: 630,
-        alt: "Prerana Digital Children's Magazine",
+        url: "/images/hero-diya-child.jpg",
+        width: 1260,
+        height: 900,
+        alt: "Young learner cradling a glowing clay diya at golden hour — Prerana Shiksha Foundation",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Prerana Digital Children's Magazine",
-    description: "Inspire • Explore • Empower — Empowering young minds through stories and knowledge.",
-    images: ["/images/prerana-logo.jpeg"],
+    title: "Prerana Shiksha Foundation | Inspire • Explore • Empower",
+    description: "Daily wisdom, moral stories, handwriting camps & free learning for curious young minds 7+.",
+    images: ["/images/hero-diya-child.jpg"],
   },
   icons: {
     icon: "/images/prerana-logo.jpeg",
@@ -87,7 +87,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${nunito.variable} ${poppins.variable} h-full antialiased`}
+      className={`${jakarta.variable} ${fraunces.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground font-sans">
         {children}

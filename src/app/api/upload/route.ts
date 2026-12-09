@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import fs from "fs";
 import path from "path";
 
+export const dynamic = "force-dynamic";
+
 export async function POST(request: Request) {
   try {
     const formData = await request.formData();
@@ -11,16 +13,15 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: false, error: "No file uploaded" }, { status: 400 });
     }
 
-    // Maximum 15MB size limit
-    const MAX_SIZE = 15 * 1024 * 1024;
+    // Maximum 20MB size limit for images & PDFs
+    const MAX_SIZE = 20 * 1024 * 1024;
     if (file.size > MAX_SIZE) {
       return NextResponse.json(
-        { success: false, error: "File size exceeds 15MB limit" },
+        { success: false, error: "File size exceeds 20MB limit" },
         { status: 400 }
       );
     }
 
-    // Strict allowed extensions (Images and PDFs only)
     const allowedExtensions = [".jpg", ".jpeg", ".png", ".webp", ".gif", ".pdf"];
     const ext = path.extname(file.name).toLowerCase();
 
@@ -37,20 +38,31 @@ export async function POST(request: Request) {
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 
-    const uploadsDir = path.join(process.cwd(), "public", "uploads");
-    if (!fs.existsSync(uploadsDir)) {
-      fs.mkdirSync(uploadsDir, { recursive: true });
-    }
-
     const sanitizedBase = path
       .basename(file.name, ext)
       .replace(/[^a-zA-Z0-9_-]/g, "_");
     const safeName = `${Date.now()}-${sanitizedBase}${ext}`;
-    const filePath = path.join(uploadsDir, safeName);
-    fs.writeFileSync(filePath, buffer);
 
-    const publicUrl = `/uploads/${safeName}`;
-    return NextResponse.json({ success: true, url: publicUrl, filename: safeName });
+    // Save into data/uploads (dynamically served via /api/uploads/[filename])
+    const dataUploadsDir = path.join(process.cwd(), "data", "uploads");
+    if (!fs.existsSync(dataUploadsDir)) {
+      fs.mkdirSync(dataUploadsDir, { recursive: true });
+    }
+    fs.writeFileSync(path.join(dataUploadsDir, safeName), buffer);
+
+    // Also mirror into public/uploads for static compatibility
+    try {
+      const publicUploadsDir = path.join(process.cwd(), "public", "uploads");
+      if (!fs.existsSync(publicUploadsDir)) {
+        fs.mkdirSync(publicUploadsDir, { recursive: true });
+      }
+      fs.writeFileSync(path.join(publicUploadsDir, safeName), buffer);
+    } catch {
+      // Ignore secondary mirror errors
+    }
+
+    const dynamicUrl = `/api/uploads/${safeName}`;
+    return NextResponse.json({ success: true, url: dynamicUrl, filename: safeName });
   } catch (error) {
     console.error("File upload error", error);
     return NextResponse.json({ success: false, error: "Upload failed" }, { status: 500 });

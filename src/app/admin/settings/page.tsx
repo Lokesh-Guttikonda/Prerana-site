@@ -27,6 +27,7 @@ export default function AdminSettingsPage() {
   const [darpanId, setDarpanId] = useState<string>(SITE_CONFIG.legal.darpanId);
   const [phone, setPhone] = useState<string>(SITE_CONFIG.phone);
   const [email, setEmail] = useState<string>(SITE_CONFIG.email);
+  const [url, setUrl] = useState<string>(SITE_CONFIG.url);
   const [street, setStreet] = useState<string>(SITE_CONFIG.address.street);
   const [city, setCity] = useState<string>(SITE_CONFIG.address.city);
   const [state, setState] = useState<string>(SITE_CONFIG.address.state);
@@ -37,6 +38,9 @@ export default function AdminSettingsPage() {
   const [whatsappChannel, setWhatsappChannel] = useState<string>(
     SITE_CONFIG.social.whatsappChannel || "https://whatsapp.com/channel/0029Vb7L8jxBadmadcRZdK2u"
   );
+  const [fundingHeadline, setFundingHeadline] = useState<string>(SITE_CONFIG.funding.headline);
+  const [fundingNotice, setFundingNotice] = useState<string>(SITE_CONFIG.funding.notice);
+  const [fundingComingSoonNote, setFundingComingSoonNote] = useState<string>(SITE_CONFIG.funding.comingSoonNote);
 
   // Load from server and localStorage
   useEffect(() => {
@@ -44,18 +48,22 @@ export default function AdminSettingsPage() {
       const stored = localStorage.getItem(STORAGE_KEY);
       if (stored) {
         const data = JSON.parse(stored);
-        if (data.cin) setCin(data.cin);
-        if (data.darpanId) setDarpanId(data.darpanId);
+        if (data.cin || data.legal?.cin) setCin(data.cin || data.legal.cin);
+        if (data.darpanId || data.legal?.darpanId) setDarpanId(data.darpanId || data.legal.darpanId);
         if (data.phone) setPhone(data.phone);
         if (data.email) setEmail(data.email);
-        if (data.street) setStreet(data.street);
-        if (data.city) setCity(data.city);
-        if (data.state) setState(data.state);
-        if (data.zip) setZip(data.zip);
+        if (data.url) setUrl(data.url);
+        if (data.street || data.address?.street) setStreet(data.street || data.address.street);
+        if (data.city || data.address?.city) setCity(data.city || data.address.city);
+        if (data.state || data.address?.state) setState(data.state || data.address.state);
+        if (data.zip || data.address?.zip) setZip(data.zip || data.address.zip);
         if (data.tagline) setTagline(data.tagline);
         if (data.foundationTagline) setFoundationTagline(data.foundationTagline);
-        if (data.instagram) setInstagram(data.instagram);
-        if (data.whatsappChannel) setWhatsappChannel(data.whatsappChannel);
+        if (data.instagram || data.social?.instagram) setInstagram(data.instagram || data.social.instagram);
+        if (data.whatsappChannel || data.social?.whatsappChannel) setWhatsappChannel(data.whatsappChannel || data.social.whatsappChannel);
+        if (data.fundingHeadline || data.funding?.headline) setFundingHeadline(data.fundingHeadline || data.funding.headline);
+        if (data.fundingNotice || data.funding?.notice) setFundingNotice(data.fundingNotice || data.funding.notice);
+        if (data.fundingComingSoonNote || data.funding?.comingSoonNote) setFundingComingSoonNote(data.fundingComingSoonNote || data.funding.comingSoonNote);
       }
     } catch (e) {}
 
@@ -68,6 +76,7 @@ export default function AdminSettingsPage() {
           if (s.legal?.darpanId) setDarpanId(s.legal.darpanId);
           if (s.phone) setPhone(s.phone);
           if (s.email) setEmail(s.email);
+          if (s.url) setUrl(s.url);
           if (s.tagline) setTagline(s.tagline);
           if (s.foundationTagline) setFoundationTagline(s.foundationTagline);
           if (s.address?.street) setStreet(s.address.street);
@@ -76,6 +85,9 @@ export default function AdminSettingsPage() {
           if (s.address?.zip) setZip(s.address.zip);
           if (s.social?.instagram) setInstagram(s.social.instagram);
           if (s.social?.whatsappChannel) setWhatsappChannel(s.social.whatsappChannel);
+          if (s.funding?.headline) setFundingHeadline(s.funding.headline);
+          if (s.funding?.notice) setFundingNotice(s.funding.notice);
+          if (s.funding?.comingSoonNote) setFundingComingSoonNote(s.funding.comingSoonNote);
         }
       })
       .catch(() => {});
@@ -88,6 +100,7 @@ export default function AdminSettingsPage() {
       darpanId,
       phone,
       email,
+      url,
       street,
       city,
       state,
@@ -96,6 +109,9 @@ export default function AdminSettingsPage() {
       foundationTagline,
       instagram,
       whatsappChannel,
+      fundingHeadline,
+      fundingNotice,
+      fundingComingSoonNote,
     };
 
     try {
@@ -252,6 +268,17 @@ export default function AdminSettingsPage() {
           </div>
 
           <div>
+            <label className="block text-xs font-bold text-warm-700 uppercase mb-1">Official Website Domain / URL</label>
+            <input
+              type="url"
+              value={url}
+              onChange={(e) => setUrl(e.target.value)}
+              placeholder="https://www.preranashikshafoundation.com"
+              className="w-full px-4 py-2.5 rounded-xl border border-warm-200 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-400"
+            />
+          </div>
+
+          <div>
             <label className="block text-xs font-bold text-warm-700 uppercase mb-1">Street Address</label>
             <input
               type="text"
@@ -308,6 +335,49 @@ export default function AdminSettingsPage() {
               placeholder="https://whatsapp.com/channel/..."
               value={whatsappChannel}
               onChange={(e) => setWhatsappChannel(e.target.value)}
+              className="w-full px-4 py-2.5 rounded-xl border border-warm-200 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-400"
+            />
+          </div>
+        </div>
+
+        {/* Funding & Support Section Configuration (Ready for future donation details!) */}
+        <div className="bg-white rounded-3xl p-6 sm:p-8 border border-amber-200 shadow-sm space-y-4">
+          <div className="flex items-center gap-2 pb-3 border-b border-warm-100">
+            <Heart className="w-5 h-5 text-rose-500" />
+            <h2 className="text-lg font-bold font-heading text-warm-900">
+              Funding & Sponsorship Section Notice
+            </h2>
+          </div>
+          <p className="text-xs text-warm-500">
+            Customize the Funding & Donation banner shown on the public homepage whenever you are ready to share bank/UPI or 80G details.
+          </p>
+
+          <div>
+            <label className="block text-xs font-bold text-warm-700 uppercase mb-1">Status Badge (e.g. Updating Soon / Bank & 80G Details)</label>
+            <input
+              type="text"
+              value={fundingComingSoonNote}
+              onChange={(e) => setFundingComingSoonNote(e.target.value)}
+              className="w-full px-4 py-2.5 rounded-xl border border-warm-200 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-400"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold text-warm-700 uppercase mb-1">Section Headline</label>
+            <input
+              type="text"
+              value={fundingHeadline}
+              onChange={(e) => setFundingHeadline(e.target.value)}
+              className="w-full px-4 py-2.5 rounded-xl border border-warm-200 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-400"
+            />
+          </div>
+
+          <div>
+            <label className="block text-xs font-bold text-warm-700 uppercase mb-1">Contribution / Sponsorship Description</label>
+            <textarea
+              rows={3}
+              value={fundingNotice}
+              onChange={(e) => setFundingNotice(e.target.value)}
               className="w-full px-4 py-2.5 rounded-xl border border-warm-200 text-sm focus:outline-none focus:ring-2 focus:ring-saffron-400"
             />
           </div>

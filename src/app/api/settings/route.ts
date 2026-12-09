@@ -20,6 +20,7 @@ export async function PUT(request: Request) {
 
     const updatedSettings = {
       ...current,
+      url: body.url ?? current.url,
       tagline: body.tagline ?? current.tagline,
       foundationTagline: body.foundationTagline ?? current.foundationTagline,
       phone: body.phone ?? current.phone,
@@ -39,8 +40,16 @@ export async function PUT(request: Request) {
       social: {
         ...(current.social || {}),
         instagram: body.instagram ?? body.social?.instagram ?? current.social?.instagram,
+        email: body.email ? `mailto:${body.email}` : (current.social?.email),
         whatsapp: body.phone ? `https://wa.me/${String(body.phone).replace(/[^0-9]/g, "")}` : (current.social?.whatsapp),
         whatsappChannel: body.whatsappChannel ?? body.social?.whatsappChannel ?? current.social?.whatsappChannel,
+      },
+      funding: {
+        ...((current as any).funding || {}),
+        enabled: body.fundingEnabled ?? body.funding?.enabled ?? (current as any).funding?.enabled ?? true,
+        headline: body.fundingHeadline ?? body.funding?.headline ?? (current as any).funding?.headline,
+        notice: body.fundingNotice ?? body.funding?.notice ?? (current as any).funding?.notice,
+        comingSoonNote: body.fundingComingSoonNote ?? body.funding?.comingSoonNote ?? (current as any).funding?.comingSoonNote,
       },
     };
 
